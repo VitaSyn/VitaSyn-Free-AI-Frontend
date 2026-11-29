@@ -41,9 +41,7 @@ export const HairAssessment: React.FC = () => {
   // AI Verification result
   const [verificationData, setVerificationData] = useState<{
     isHair: boolean;
-    confidence: number;
-    label: string;
-    message: string;
+    description: string;
   } | null>(null);
 
   // Questionnaire states
@@ -160,7 +158,6 @@ export const HairAssessment: React.FC = () => {
         headLice,
         imageDescription: description,
         isHairDetected: true,
-        detectionConfidence: verificationData?.confidence || 95,
         language,
       };
 
@@ -510,7 +507,7 @@ export const HairAssessment: React.FC = () => {
             {t.hairNotDetectedTitle}
           </h2>
           <p className="text-xs text-zinc-700 dark:text-zinc-300 max-w-md mx-auto mb-4">
-            {verificationData?.message || t.hairNotDetectedDesc}
+            {verificationData?.description || t.hairNotDetectedDesc}
           </p>
 
           {imagePreview && (
@@ -537,24 +534,26 @@ export const HairAssessment: React.FC = () => {
       {(step === 'questions' || step === 'analyzing') && (
         <div className="w-full flex flex-col bg-white dark:bg-[#121812] border border-zinc-200 dark:border-[#273526] rounded-2xl p-4 sm:p-5 shadow-sm">
           {/* Verified Badge Header */}
-          <div className="page-fit-band p-2.5 rounded-xl bg-lime-500/10 border border-lime-500/30 flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <CheckCircle2 className="w-5 h-5 text-lime-500" />
-              <div>
+          <div className="page-fit-band p-2.5 rounded-xl bg-lime-500/10 border border-lime-500/30">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <CheckCircle2 className="w-5 h-5 text-lime-500" />
                 <span className="text-xs font-bold text-lime-700 dark:text-lime-300">
                   {t.hairVerifiedTitle}
                 </span>
-                <span className="ml-2 text-[11px] text-zinc-700 dark:text-zinc-300">
-                  (AI: {verificationData?.confidence || 95}%)
-                </span>
               </div>
+              {imagePreview && (
+                <img
+                  src={imagePreview}
+                  alt="Hair Thumbnail"
+                  className="w-8 h-8 rounded-md object-cover border border-lime-500/40"
+                />
+              )}
             </div>
-            {imagePreview && (
-              <img
-                src={imagePreview}
-                alt="Hair Thumbnail"
-                className="w-8 h-8 rounded-md object-cover border border-lime-500/40"
-              />
+            {verificationData?.description && (
+              <p className="mt-1.5 text-[11px] leading-5 text-zinc-700 dark:text-zinc-300">
+                {verificationData.description}
+              </p>
             )}
           </div>
 
