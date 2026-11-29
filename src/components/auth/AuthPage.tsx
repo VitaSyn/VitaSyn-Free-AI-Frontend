@@ -238,11 +238,8 @@ export const AuthPage: React.FC = () => {
         }),
       });
       const data = await res.json();
-      if (data.success) {
-        setSuccess(t.registrationSuccess);
-        setMode('login');
-        setRegName(''); setRegEmail(''); setRegPhone('');
-        setRegAge(''); setRegSex(''); setRegPassword(''); setRegConfirm('');
+      if (res.ok && data.success) {
+        login(data.user, data.token);
       } else {
         if (data.code === 'EMAIL_EXISTS') {
           setError(t.userAlreadyExistsTryLogin);

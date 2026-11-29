@@ -16,6 +16,8 @@ interface AuthContextType {
   token: string | null;
   login: (userData: AuthUser, token: string) => void;
   logout: () => void;
+  hasAcceptedAgeNotice: boolean;
+  acceptAgeNotice: () => void;
   isAuthenticated: boolean;
 }
 
@@ -30,6 +32,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [token, setToken] = useState<string | null>(() => {
     return localStorage.getItem('vitasyn_token');
   });
+  const [hasAcceptedAgeNotice, setHasAcceptedAgeNotice] = useState(
+    () => sessionStorage.getItem('vitasyn_age_notice_accepted') === 'true'
+  );
 
   useEffect(() => {
     if (user) {
@@ -50,13 +55,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const login = useCallback((userData: AuthUser, tok: string) => {
     setUser(userData);
     setToken(tok);
+    setHasAcceptedAgeNotice(false);
+    sessionStorage.removeItem('vitasyn_age_notice_accepted');
   }, []);
 
   const logout = useCallback(() => {
     setUser(null);
     setToken(null);
+    setHasAcceptedAgeNotice(false);
+    sessionStorage.removeItem('vitasyn_age_notice_accepted');
     if (isClerkSignedIn) void signOut();
   }, [isClerkSignedIn, signOut]);
+
+  const acceptAgeNotice = useCallback(() => {
+    setHasAcceptedAgeNotice(true);
+    sessionStorage.setItem('vitasyn_age_notice_accepted', 'true');
+  }, []);
 
   return (
     <AuthContext.Provider
@@ -65,6 +79,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         token,
         login,
         logout,
+        hasAcceptedAgeNotice,
+        acceptAgeNotice,
         isAuthenticated: !!user && !!token,
       }}
     >

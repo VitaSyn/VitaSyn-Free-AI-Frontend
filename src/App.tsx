@@ -140,8 +140,46 @@ const ProfileCompletionModal: React.FC<{ token: string }> = ({ token }) => {
   );
 };
 
+const AgeNoticeModal: React.FC<{ onAccept: () => void }> = ({ onAccept }) => {
+  const { language } = useThemeLanguage();
+  const copy = language === 'ta'
+    ? {
+      title: 'வயது தொடர்பான முக்கிய எச்சரிக்கை',
+      description: '18 வயது அல்லது அதற்கு மேற்பட்டவர்கள் இந்தப் பரிசோதனையை பெரியவர்களாக மேற்கொள்ள வேண்டும். 18 வயதிற்குக் குறைவானவர்கள் பெற்றோர் அல்லது பாதுகாவலரின் ஒப்புதலுடன் மட்டுமே மேற்கொள்ளலாம்.',
+      accept: 'நான் ஒப்புக்கொள்கிறேன்',
+    }
+    : {
+      title: 'Important age warning',
+      description: 'Anyone aged 18 or older (18+) should take this test as an adult. If you are under 18, you may take the test only with a parent or guardian’s consent.',
+      accept: 'I agree',
+    };
+
+  return (
+    <section
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="age-notice-title"
+      className="w-full max-w-md rounded-2xl border border-amber-300 bg-white p-6 shadow-2xl dark:border-amber-700 dark:bg-[#121812]"
+    >
+      <h2 id="age-notice-title" className="text-xl font-bold text-zinc-900 dark:text-zinc-50">
+        {copy.title}
+      </h2>
+      <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-300">
+        {copy.description}
+      </p>
+      <button
+        type="button"
+        onClick={onAccept}
+        className="mt-6 w-full rounded-xl bg-gradient-to-r from-amber-500 to-lime-600 py-3 text-sm font-bold text-zinc-950 shadow-md shadow-amber-500/20 transition-all"
+      >
+        {copy.accept}
+      </button>
+    </section>
+  );
+};
+
 const AppContent: React.FC = () => {
-  const { isAuthenticated, user, token } = useAuth();
+  const { isAuthenticated, user, token, hasAcceptedAgeNotice, acceptAgeNotice } = useAuth();
   const [currentTab, setCurrentTab] = useState<'welcome' | 'hair' | 'eye' | 'history'>('welcome');
   // Auto-collapse sidebar on mobile and tablet screens (< 1024px)
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(() => {
@@ -204,10 +242,9 @@ const AppContent: React.FC = () => {
         <Header
           currentTab={currentTab}
           onOpenMobileSidebar={() => setIsSidebarOpen(true)}
-          onResetToWelcome={() => setCurrentTab('welcome')}
         />
 
-        <main className="flex-1 min-w-0 px-3 py-4 sm:px-5 sm:py-5 lg:px-7 lg:py-6">
+        <main className="relative flex-1 min-w-0 px-3 py-4 sm:px-5 sm:py-5 lg:px-7 lg:py-6">
           {currentTab === 'welcome' && (
             <WelcomeView
               onStartHair={() => setCurrentTab('hair')}
@@ -217,6 +254,14 @@ const AppContent: React.FC = () => {
           {currentTab === 'hair' && <HairAssessment />}
           {currentTab === 'eye' && <EyeAssessment />}
           {currentTab === 'history' && <HistoryModal />}
+          {!hasAcceptedAgeNotice && (
+            <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+              <AgeNoticeModal onAccept={() => {
+                setCurrentTab('welcome');
+                acceptAgeNotice();
+              }} />
+            </div>
+          )}
         </main>
       </div>
     </div>
