@@ -135,9 +135,39 @@ export interface Translations {
   qItchingTitle: string;
   qDandruffTitle: string;
   qLiceTitle: string;
+  qHairFallIntensityTitle: string;
+  qHairFallNone: string;
+  qHairFallMild: string;
+  qHairFallModerate: string;
+  qHairFallSevere: string;
+  qHairFallDurationTitle: string;
+  qDurationUnder1Month: string;
+  qDuration1To3Months: string;
+  qDuration3To6Months: string;
+  qDurationOver6Months: string;
+  qWashFrequencyTitle: string;
+  qWash0To1: string;
+  qWash2To3: string;
+  qWash4To5: string;
+  qWash6To7: string;
+  qOilFrequencyTitle: string;
+  qOilNever: string;
+  qOilOnce: string;
+  qOil2To3: string;
+  qOil4Plus: string;
+  qScalpTypeTitle: string;
+  qScalpDry: string;
+  qScalpNormal: string;
+  qScalpOily: string;
+  qRecentTriggerTitle: string;
+  qRinseTemperatureTitle: string;
+  qRinseCold: string;
+  qRinseNormal: string;
+  qRinseHot: string;
 
   yes: string;
   no: string;
+  unsure: string;
   submitHairAnalysis: string;
   generatingAiReport: string;
 
@@ -377,12 +407,12 @@ export const translations: Record<Language, Translations> = {
     tapToChangePhoto: 'Tap to change',
     selectedPhotoLabel: 'Selected Scalp Photo',
     hairStep2Title: 'Step 2: Scalp Health Assessment',
-    hairStep2Desc: 'Answer the following clinical questions to generate a tailored diagnosis.',
+    hairStep2Desc: 'Answer these questions to generate a personalized hair wellness report.',
     hairAiBanner: 'VitaSyn AI Vision & Health Evaluation',
     hairReportEval: 'Evaluated with VitaSyn AI Vision & Health Intelligence',
     hairClinicalConsult: 'AI Clinical Consultation',
 
-    qDrynessTitle: '1. What is your scalp and hair moisture level?',
+    qDrynessTitle: '1. What best describes your hair moisture and oiliness?',
     qDrynessDry: 'Dry & Rough',
     qDrynessNormal: 'Balanced / Normal',
     qDrynessOily: 'Oily & Greasy',
@@ -395,9 +425,39 @@ export const translations: Record<Language, Translations> = {
     qItchingTitle: '3. Do you experience frequent scalp itching or irritation?',
     qDandruffTitle: '4. Do you notice visible dandruff flakes (white or yellow)?',
     qLiceTitle: '5. Is there any suspicion or presence of head lice or nits?',
+    qHairFallIntensityTitle: '6. How intense is your hair fall?',
+    qHairFallNone: 'None',
+    qHairFallMild: 'Mild',
+    qHairFallModerate: 'Moderate',
+    qHairFallSevere: 'Severe',
+    qHairFallDurationTitle: '7. How long have you noticed this hair fall?',
+    qDurationUnder1Month: 'Under 1 month',
+    qDuration1To3Months: '1–3 months',
+    qDuration3To6Months: '3–6 months',
+    qDurationOver6Months: 'Over 6 months',
+    qWashFrequencyTitle: '8. How many times a week do you wash your hair?',
+    qWash0To1: '0–1 times',
+    qWash2To3: '2–3 times',
+    qWash4To5: '4–5 times',
+    qWash6To7: '6–7 times',
+    qOilFrequencyTitle: '9. How many times a week do you apply oil to your hair or scalp?',
+    qOilNever: 'Never',
+    qOilOnce: 'Once',
+    qOil2To3: '2–3 times',
+    qOil4Plus: '4+ times',
+    qScalpTypeTitle: '10. How would you describe your scalp type?',
+    qScalpDry: 'Dry',
+    qScalpNormal: 'Balanced',
+    qScalpOily: 'Oily',
+    qRecentTriggerTitle: '11. Have you recently had an illness, major stress, or a significant diet or weight change?',
+    qRinseTemperatureTitle: '12. What temperature water do you usually use to rinse your hair?',
+    qRinseCold: 'Cold',
+    qRinseNormal: 'Normal / lukewarm',
+    qRinseHot: 'Hot',
 
     yes: 'Yes',
     no: 'No',
+    unsure: 'Unsure',
     submitHairAnalysis: 'Generate AI Hair & Scalp Report',
     generatingAiReport: 'AI is preparing your personalized consultation report...',
 
@@ -658,12 +718,12 @@ export const translations: Record<Language, Translations> = {
     tapToChangePhoto: 'மாற்ற தொடவும்',
     selectedPhotoLabel: 'தேர்ந்தெடுக்கப்பட்ட உச்சந்தலை புகைப்படம்',
     hairStep2Title: 'படி 2: உச்சந்தலை நலம் வினாவிடை',
-    hairStep2Desc: 'தனிப்பயனாக்கப்பட்ட நோயறிதலைப் பெற பின்வரும் கேள்விகளுக்குப் பதிலளிக்கவும்.',
+    hairStep2Desc: 'தனிப்பயனாக்கப்பட்ட முடி நல அறிக்கையைப் பெற இந்தக் கேள்விகளுக்குப் பதிலளிக்கவும்.',
     hairAiBanner: 'அதிநவீன AI பார்வை சரிபார்ப்பு & நல்வாழ்வு அறிக்கை',
     hairReportEval: 'VitaSyn AI பார்வை & சுகாதார நுண்ணறிவு மூலம் மதிப்பிடப்பட்டது',
     hairClinicalConsult: 'AI மருத்துவ ஆலோசனை',
 
-    qDrynessTitle: '1. உங்கள் உச்சந்தலை மற்றும் முடியின் ஈரப்பதம் எப்படி உள்ளது?',
+    qDrynessTitle: '1. உங்கள் முடியின் ஈரப்பதம் மற்றும் எண்ணெய்ப்பசை எப்படி உள்ளது?',
     qDrynessDry: 'வறண்ட & சொரசொரப்பான முடி',
     qDrynessNormal: 'சீரான / இயல்பான முடி',
     qDrynessOily: 'அதிக எண்ணெய் பசை கொண்ட முடி',
@@ -676,9 +736,39 @@ export const translations: Record<Language, Translations> = {
     qItchingTitle: '3. உங்கள் உச்சந்தலையில் அடிக்கடி அரிப்பு அல்லது எரிச்சல் ஏற்படுகிறதா?',
     qDandruffTitle: '4. கண்ணுக்குத் தெரியும் பொடுகு செதில்கள் (வெள்ளை அல்லது மஞ்சள்) உள்ளதா?',
     qLiceTitle: '5. தலையில் பேன் அல்லது ஈறுகள் உள்ளதா?',
+    qHairFallIntensityTitle: '6. உங்கள் முடி உதிர்தல் எவ்வளவு தீவிரமாக உள்ளது?',
+    qHairFallNone: 'இல்லை',
+    qHairFallMild: 'லேசானது',
+    qHairFallModerate: 'மிதமானது',
+    qHairFallSevere: 'தீவிரமானது',
+    qHairFallDurationTitle: '7. எவ்வளவு காலமாக முடி உதிர்வதை கவனிக்கிறீர்கள்?',
+    qDurationUnder1Month: '1 மாதத்திற்குள்',
+    qDuration1To3Months: '1–3 மாதங்கள்',
+    qDuration3To6Months: '3–6 மாதங்கள்',
+    qDurationOver6Months: '6 மாதங்களுக்கு மேல்',
+    qWashFrequencyTitle: '8. வாரத்திற்கு எத்தனை முறை முடியை கழுவுகிறீர்கள்?',
+    qWash0To1: '0–1 முறை',
+    qWash2To3: '2–3 முறை',
+    qWash4To5: '4–5 முறை',
+    qWash6To7: '6–7 முறை',
+    qOilFrequencyTitle: '9. வாரத்திற்கு எத்தனை முறை முடி அல்லது உச்சந்தலையில் எண்ணெய் தடவுகிறீர்கள்?',
+    qOilNever: 'ஒருபோதும் இல்லை',
+    qOilOnce: '1 முறை',
+    qOil2To3: '2–3 முறை',
+    qOil4Plus: '4+ முறை',
+    qScalpTypeTitle: '10. உங்கள் உச்சந்தலையின் வகை எது?',
+    qScalpDry: 'வறண்டது',
+    qScalpNormal: 'சமநிலையானது',
+    qScalpOily: 'எண்ணெய்ப்பசை',
+    qRecentTriggerTitle: '11. சமீபத்தில் நோய், அதிக மன அழுத்தம் அல்லது உணவு / எடை மாற்றம் ஏற்பட்டதா?',
+    qRinseTemperatureTitle: '12. முடியை கழுவும்போது பொதுவாக எந்த வெப்பநிலை நீரைப் பயன்படுத்துகிறீர்கள்?',
+    qRinseCold: 'குளிர்ந்த நீர்',
+    qRinseNormal: 'சாதாரண / மிதமான வெப்பம்',
+    qRinseHot: 'சூடான நீர்',
 
     yes: 'ஆம்',
     no: 'இல்லை',
+    unsure: 'தெரியவில்லை',
     submitHairAnalysis: 'AI முடி & உச்சந்தலை அறிக்கையை உருவாக்கு',
     generatingAiReport: 'AI உங்கள் தனிப்பயன் ஆலோசனை அறிக்கையை தயாரிக்கிறது...',
 

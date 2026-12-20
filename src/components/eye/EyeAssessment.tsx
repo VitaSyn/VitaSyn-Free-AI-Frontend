@@ -10,6 +10,7 @@ import { useThemeLanguage } from '../../context/ThemeLanguageContext';
 import { useAuth } from '../../context/AuthContext';
 import { localizeReport } from '../../utils/reportTranslator';
 import { downloadReportPdf } from '../../utils/downloadReportPdf';
+import { getInternalErrorMessage, getServerErrorMessage, logClientError } from '../../utils/errorHandling';
 import { PreInstructionsModal } from './PreInstructionsModal';
 import { EyePreTest } from './EyePreTest';
 import { ColorTest } from './ColorTest';
@@ -192,8 +193,8 @@ export const EyeAssessment: React.FC = () => {
         throw new Error(data.message || 'Eye analysis failed');
       }
     } catch (err: unknown) {
-      const error = err as Error;
-      setErrorMsg(error.message || 'Failed to generate eye report. Please check server.');
+      logClientError('Eye report generation failed', err);
+      setErrorMsg(getServerErrorMessage(language));
     } finally {
       setIsAnalyzing(false);
     }
@@ -225,8 +226,8 @@ export const EyeAssessment: React.FC = () => {
         displayReport.uniqueResultCode || 'eye-assessment-report'
       );
     } catch (error) {
-      console.error('Could not download eye report PDF:', error);
-      setErrorMsg(t.pdfDownloadFailed);
+      logClientError('Eye report PDF download failed', error);
+      setErrorMsg(getInternalErrorMessage(language));
     } finally {
       setIsSavingPdf(false);
     }

@@ -31,6 +31,11 @@ export interface Consultation {
 export interface DiagnosticReport {
   title?: string;
   condition?: string;
+  hairStage?: number;
+  hairStageLabel?: string;
+  hairStageScore?: number;
+  symptomScore?: number;
+  hairStageDescription?: string;
   grade?: string;
   colorStatus?: string;
   overview?: string;

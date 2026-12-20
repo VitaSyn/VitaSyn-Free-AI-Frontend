@@ -9,6 +9,7 @@ import { HairAssessment } from './components/hair/HairAssessment';
 import { EyeAssessment } from './components/eye/EyeAssessment';
 import { HistoryModal } from './components/history/HistoryModal';
 import { AuthPage } from './components/auth/AuthPage';
+import { getServerErrorMessage, logClientError } from './utils/errorHandling';
 
 const ProfileCompletionModal: React.FC<{ token: string }> = ({ token }) => {
   const { apiUrl, language } = useThemeLanguage();
@@ -70,7 +71,8 @@ const ProfileCompletionModal: React.FC<{ token: string }> = ({ token }) => {
       }
       login(data.user, data.token);
     } catch (err) {
-      setError(err instanceof Error ? err.message : copy.failed);
+      logClientError('Profile completion failed', err);
+      setError(getServerErrorMessage(language));
     } finally {
       setLoading(false);
     }

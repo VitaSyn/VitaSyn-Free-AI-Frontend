@@ -5,6 +5,7 @@ import { Eye, EyeOff, LogIn, Sparkles, ExternalLink, KeyRound, Smartphone, Mail,
 import { siApple } from 'simple-icons';
 import { useThemeLanguage } from '../../context/ThemeLanguageContext';
 import { useAuth } from '../../context/AuthContext';
+import { getInternalErrorMessage, getServerErrorMessage, logClientError } from '../../utils/errorHandling';
 import { BrandLogo } from '../common/BrandLogo';
 
 type AuthMode = 'login' | 'register' | 'forgot';
@@ -50,6 +51,13 @@ export const AuthPage: React.FC = () => {
   const [success, setSuccess] = useState('');
   const [showPass, setShowPass] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
+  const getApiErrorMessage = (status: number, data: { message?: string }, fallback: string) => {
+    if (status >= 500) {
+      logClientError('Authentication server error', { status, response: data });
+      return getServerErrorMessage(language);
+    }
+    return data.message || fallback;
+  };
 
   // Login form
   const [loginInput, setLoginInput] = useState('');
@@ -96,13 +104,17 @@ export const AuthPage: React.FC = () => {
           body: JSON.stringify({ sessionToken }),
         });
         const data = await response.json();
-        if (!response.ok || !data.success) throw new Error(data.message || 'Could not verify your social sign-in. Please try again.');
+        if (!response.ok || !data.success) {
+          logClientError('Social sign-in verification failed', data);
+          throw new Error('Social sign-in verification failed.');
+        }
         if (!cancelled) {
           syncedClerkUser.current = clerkUser.id;
           login(data.user, data.token);
         }
       } catch (err) {
-        if (!cancelled) setError(err instanceof Error ? err.message : 'Could not verify your social sign-in. Please try again.');
+        logClientError('Social sign-in failed', err);
+        if (!cancelled) setError(getInternalErrorMessage(language));
       } finally {
         clerkSyncing.current = false;
       }
@@ -110,7 +122,7 @@ export const AuthPage: React.FC = () => {
 
     void exchangeClerkSession();
     return () => { cancelled = true; };
-  }, [apiUrl, clerkUser, getToken, isSignedIn, login]);
+  }, [apiUrl, clerkUser, getToken, isSignedIn, language, login]);
 
   // Switch modes
   const changeMode = (m: AuthMode) => {
@@ -150,7 +162,7 @@ export const AuthPage: React.FC = () => {
       });
       const data = await res.json();
       if (!res.ok || !data.success) {
-        setError(data.message || (isPhone ? t.invalidPhone : t.invalidOtp));
+        setError(getApiErrorMessage(res.status, data, isPhone ? t.invalidPhone : t.invalidOtp));
         return;
       }
       setOtp('');
@@ -159,8 +171,9 @@ export const AuthPage: React.FC = () => {
       setSuccess(isPhone
         ? t.otpSent
         : language === 'ta' ? 'OTP உங்கள் மின்னஞ்சலுக்கு அனுப்பப்பட்டது.' : 'OTP sent to your email.');
-    } catch {
-      setError(language === 'ta' ? 'சேவையகத்துடன் இணைப்பு தோல்வியடைந்தது.' : 'Failed to connect to server. Check backend.');
+    } catch (err) {
+      logClientError('OTP request failed', err);
+      setError(getServerErrorMessage(language));
     } finally {
       setLoading(false);
     }
@@ -185,10 +198,11 @@ export const AuthPage: React.FC = () => {
       if (response.ok && data.success) {
         login(data.user, data.token);
       } else {
-        setError(data.message || t.invalidOtp);
+        setError(getApiErrorMessage(response.status, data, t.invalidOtp));
       }
-    } catch {
-      setError(language === 'ta' ? 'சேவையகத்துடன் இணைப்பு தோல்வியடைந்தது.' : 'Failed to connect to server. Check backend.');
+    } catch (err) {
+      logClientError('OTP verification failed', err);
+      setError(getServerErrorMessage(language));
     } finally {
       setLoading(false);
     }
@@ -205,7 +219,8 @@ export const AuthPage: React.FC = () => {
         redirectUrlComplete: window.location.origin,
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not start social sign-in. Please try again.');
+      logClientError('Social sign-in initiation failed', err);
+      setError(getInternalErrorMessage(language));
       setLoading(false);
     }
   };
@@ -244,11 +259,12 @@ export const AuthPage: React.FC = () => {
         if (data.code === 'EMAIL_EXISTS') {
           setError(t.userAlreadyExistsTryLogin);
         } else {
-          setError(data.message || t.fillAllFields);
+          setError(getApiErrorMessage(res.status, data, t.fillAllFields));
         }
       }
-    } catch {
-      setError(language === 'ta' ? 'சேவையகத்துடன் இணைப்பு தோல்வியடைந்தது.' : 'Failed to connect to server.');
+    } catch (err) {
+      logClientError('Registration failed', err);
+      setError(getServerErrorMessage(language));
     } finally {
       setLoading(false);
     }
@@ -274,10 +290,11 @@ export const AuthPage: React.FC = () => {
         setPhoneFirst6(data.phoneFirst6);
         setForgotStep(2);
       } else {
-        setError(t.userEmailNotFound);
+        setError(getApiErrorMessage(res.status, data, t.userEmailNotFound));
       }
-    } catch {
-      setError(language === 'ta' ? 'சேவையகத்துடன் இணைப்பு தோல்வியடைந்தது.' : 'Failed to connect to server.');
+    } catch (err) {
+      logClientError('Forgot-password email check failed', err);
+      setError(getServerErrorMessage(language));
     } finally {
       setLoading(false);
     }
@@ -303,10 +320,11 @@ export const AuthPage: React.FC = () => {
         setSuccess(language === 'ta' ? '6-இலக்க OTP உங்கள் மின்னஞ்சலுக்கு அனுப்பப்பட்டது (5 நிமிடங்களுக்கு செல்லுபடியாகும்).' : '6-digit OTP sent to your registered email (valid for 5 minutes).');
         setForgotStep(3);
       } else {
-        setError(t.invalidMobile);
+        setError(getApiErrorMessage(res.status, data, t.invalidMobile));
       }
-    } catch {
-      setError(language === 'ta' ? 'சேவையகத்துடன் இணைப்பு தோல்வியடைந்தது.' : 'Failed to connect to server.');
+    } catch (err) {
+      logClientError('Forgot-password phone verification failed', err);
+      setError(getServerErrorMessage(language));
     } finally {
       setLoading(false);
     }
@@ -333,10 +351,11 @@ export const AuthPage: React.FC = () => {
         setSuccess(language === 'ta' ? 'OTP சரிபார்க்கப்பட்டது. புதிய கடவுச்சொல்லை உள்ளிடவும்.' : 'OTP verified! Enter your new password.');
         setForgotStep(4);
       } else {
-        setError(t.invalidOtp);
+        setError(getApiErrorMessage(res.status, data, t.invalidOtp));
       }
-    } catch {
-      setError(language === 'ta' ? 'சேவையகத்துடன் இணைப்பு தோல்வியடைந்தது.' : 'Failed to connect to server.');
+    } catch (err) {
+      logClientError('Forgot-password OTP verification failed', err);
+      setError(getServerErrorMessage(language));
     } finally {
       setLoading(false);
     }
@@ -373,10 +392,11 @@ export const AuthPage: React.FC = () => {
           changeMode('login');
         }, 1800);
       } else {
-        setError(data.message || t.invalidOtp);
+        setError(getApiErrorMessage(res.status, data, t.invalidOtp));
       }
-    } catch {
-      setError(language === 'ta' ? 'சேவையகத்துடன் இணைப்பு தோல்வியடைந்தது.' : 'Failed to connect to server.');
+    } catch (err) {
+      logClientError('Password reset failed', err);
+      setError(getServerErrorMessage(language));
     } finally {
       setLoading(false);
     }

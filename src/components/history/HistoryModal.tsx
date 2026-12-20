@@ -18,6 +18,7 @@ import { useThemeLanguage } from '../../context/ThemeLanguageContext';
 import { useAuth } from '../../context/AuthContext';
 import { localizeReport } from '../../utils/reportTranslator';
 import { downloadReportPdf } from '../../utils/downloadReportPdf';
+import { getInternalErrorMessage, logClientError } from '../../utils/errorHandling';
 import { EyeReportContent } from '../eye/EyeReportContent';
 
 interface AssessmentRecord {
@@ -74,11 +75,13 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       });
       const data = await res.json();
-      if (data.success && Array.isArray(data.data)) {
+      if (!res.ok || !data.success) {
+        logClientError('History fetch failed', { status: res.status, response: data });
+      } else if (Array.isArray(data.data)) {
         setRecords(data.data);
       }
     } catch (err) {
-      console.warn('History fetch error:', err);
+      logClientError('History fetch failed', err);
     } finally {
       setLoading(false);
     }
@@ -203,8 +206,8 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
         selectedRecord.scores.uniqueResultCode || `${selectedRecord.type}-assessment-report`
       );
     } catch (error) {
-      console.error('Could not download saved report PDF:', error);
-      setPdfError(t.pdfDownloadFailed);
+      logClientError('Saved report PDF download failed', error);
+      setPdfError(getInternalErrorMessage(language));
     } finally {
       setIsSavingPdf(false);
     }

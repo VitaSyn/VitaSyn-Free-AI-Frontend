@@ -25,6 +25,71 @@ import { useThemeLanguage } from '../../context/ThemeLanguageContext';
 import { useAuth } from '../../context/AuthContext';
 import { localizeReport } from '../../utils/reportTranslator';
 import { downloadReportPdf } from '../../utils/downloadReportPdf';
+import { getInternalErrorMessage, getServerErrorMessage, logClientError } from '../../utils/errorHandling';
+
+const HAIR_STAGE_LABELS = {
+  en: [
+    'Full hair',
+    'Hair with small gaps',
+    'Hair with medium gaps',
+    'Small bald areas',
+    'Medium bald areas',
+    'Almost completely bald, with sparse hair remaining',
+    'No visible hair (fully bald)',
+  ],
+  ta: [
+    'முழுமையான முடி',
+    'சிறிய இடைவெளிகளுடன் முடி',
+    'நடுத்தர இடைவெளிகளுடன் முடி',
+    'சிறிய வழுக்கைப் பகுதிகள்',
+    'நடுத்தர வழுக்கைப் பகுதிகள்',
+    'சில முடிகள் மட்டுமே மீதமுள்ள கிட்டத்தட்ட முழுமையான வழுக்கை',
+    'முடி தெரியவில்லை (முழு வழுக்கை)',
+  ],
+} as const;
+
+function getHairStageLabel(stage: number | null | undefined, language: 'en' | 'ta') {
+  return stage && stage >= 1 && stage <= 7 ? HAIR_STAGE_LABELS[language][stage - 1] : '';
+}
+
+type HairChoiceQuestionProps<T extends string> = {
+  title: string;
+  value: T | null;
+  options: { value: T; label: string }[];
+  onChange: (value: T) => void;
+};
+
+function HairChoiceQuestion<T extends string>({
+  title,
+  value,
+  options,
+  onChange,
+}: HairChoiceQuestionProps<T>) {
+  return (
+    <div className="space-y-1.5">
+      <label className="block text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+        {title}
+      </label>
+      <div className={`grid gap-2 ${options.length > 2 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-2'}`}>
+        {options.map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            onClick={() => onChange(option.value)}
+            aria-pressed={value === option.value}
+            className={`min-h-[44px] py-2 px-2 rounded-xl text-[11px] sm:text-xs font-semibold border transition-all text-center flex items-center justify-center cursor-pointer touch-manipulation active:scale-[0.98] ${
+              value === option.value
+                ? 'bg-amber-400/20 border-amber-500 text-amber-700 dark:text-amber-300 shadow-xs'
+                : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-amber-400/40'
+            }`}
+          >
+            <span>{option.label}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export const HairAssessment: React.FC = () => {
   const { t, apiUrl, language } = useThemeLanguage();
@@ -42,6 +107,8 @@ export const HairAssessment: React.FC = () => {
   const [verificationData, setVerificationData] = useState<{
     isHair: boolean;
     description: string;
+    hairStage: number | null;
+    hairStageLabel: string | null;
   } | null>(null);
 
   // Questionnaire states
@@ -50,6 +117,13 @@ export const HairAssessment: React.FC = () => {
   const [itching, setItching] = useState<boolean | null>(null);
   const [dandruff, setDandruff] = useState<boolean | null>(null);
   const [headLice, setHeadLice] = useState<boolean | null>(null);
+  const [hairFallIntensity, setHairFallIntensity] = useState<'none' | 'mild' | 'moderate' | 'severe' | null>(null);
+  const [hairFallDuration, setHairFallDuration] = useState<'under1month' | '1to3months' | '3to6months' | 'over6months' | null>(null);
+  const [washFrequency, setWashFrequency] = useState<'0to1' | '2to3' | '4to5' | '6to7' | null>(null);
+  const [oilFrequency, setOilFrequency] = useState<'never' | 'once' | '2to3' | '4plus' | null>(null);
+  const [scalpType, setScalpType] = useState<'dry' | 'normal' | 'oily' | 'unsure' | null>(null);
+  const [recentTrigger, setRecentTrigger] = useState<'no' | 'yes' | null>(null);
+  const [rinseTemperature, setRinseTemperature] = useState<'cold' | 'normal' | 'hot' | null>(null);
 
   // Final Generated Report
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -109,12 +183,24 @@ export const HairAssessment: React.FC = () => {
         throw new Error(data.message || (language === 'ta' ? 'புகைப்படத்தைச் சரிபார்க்க முடியவில்லை.' : 'Could not verify the photo.'));
       }
 
-      if (data.isHair) {
+      if (
+        data.isHair === true &&
+        Number.isInteger(data.hairStage) &&
+        data.hairStage >= 1 &&
+        data.hairStage <= 7
+      ) {
         setDryness(null);
         setGrowthRate(null);
         setItching(null);
         setDandruff(null);
         setHeadLice(null);
+        setHairFallIntensity(null);
+        setHairFallDuration(null);
+        setWashFrequency(null);
+        setOilFrequency(null);
+        setScalpType(null);
+        setRecentTrigger(null);
+        setRinseTemperature(null);
         setVerificationData(data);
         setStep('questions');
       } else if (data.isHair === false) {
@@ -124,25 +210,39 @@ export const HairAssessment: React.FC = () => {
         throw new Error(language === 'ta' ? 'சரிபார்ப்பு பதில் செல்லுபடியாகவில்லை.' : 'The verification response was invalid.');
       }
     } catch (err: unknown) {
-      setErrorMsg(err instanceof Error
-        ? err.message
-        : language === 'ta' ? 'புகைப்படத்தைச் சரிபார்க்க முடியவில்லை.' : 'Could not verify the photo.');
+      logClientError('Hair image verification failed', err);
+      setErrorMsg(getServerErrorMessage(language));
       setStep('upload');
     }
   };
 
   // Step 2: Submit questions and generate report with AI
   const submitAnalysis = async () => {
+    if (!verificationData?.isHair || !verificationData.hairStage) {
+      setErrorMsg(language === 'ta'
+        ? 'அறிக்கையை உருவாக்குவதற்கு முன் தெளிவான முடி புகைப்படத்தைச் சரிபார்க்கவும்.'
+        : 'Please verify a suitable hair photo before generating the report.');
+      setStep('upload');
+      return;
+    }
+
     if (
       dryness === null ||
       growthRate === null ||
       itching === null ||
       dandruff === null ||
-      headLice === null
+      headLice === null ||
+      hairFallIntensity === null ||
+      hairFallDuration === null ||
+      washFrequency === null ||
+      oilFrequency === null ||
+      scalpType === null ||
+      recentTrigger === null ||
+      rinseTemperature === null
     ) {
       setErrorMsg(language === 'ta'
-        ? 'அறிக்கையை உருவாக்குவதற்கு முன் ஐந்து கேள்விகளுக்கும் பதிலளிக்கவும்.'
-        : 'Please answer all five questions before generating your report.');
+        ? 'அறிக்கையை உருவாக்குவதற்கு முன் அனைத்து 12 கேள்விகளுக்கும் பதிலளிக்கவும்.'
+        : 'Please answer all 12 questions before generating your report.');
       return;
     }
 
@@ -156,8 +256,17 @@ export const HairAssessment: React.FC = () => {
         itching,
         dandruff,
         headLice,
+        hairFallIntensity,
+        hairFallDuration,
+        washFrequency,
+        oilFrequency,
+        scalpType,
+        recentTrigger: recentTrigger === 'yes',
+        rinseTemperature,
         imageDescription: description,
-        isHairDetected: true,
+        hairStage: verificationData?.hairStage,
+        hairStageDescription: verificationData?.description || '',
+        isHairDetected: verificationData?.isHair === true,
         language,
       };
 
@@ -213,13 +322,8 @@ export const HairAssessment: React.FC = () => {
         throw new Error(data.message || 'The report could not be saved to past reports. Please try again.');
       }
     } catch (err: unknown) {
-      setErrorMsg(err instanceof TypeError
-        ? language === 'ta'
-          ? 'சேவையகத்துடன் இணைக்க முடியவில்லை. பின்தள சேவையகம் இயங்குகிறதா எனச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.'
-          : `Cannot reach the backend at ${apiUrl}. Make sure the backend server is running, then try again.`
-        : err instanceof Error
-          ? err.message
-          : 'Analysis failed. Please check backend connection.');
+      logClientError('Hair report generation failed', err);
+      setErrorMsg(getServerErrorMessage(language));
       setStep('questions');
     }
   };
@@ -235,6 +339,13 @@ export const HairAssessment: React.FC = () => {
     setItching(null);
     setDandruff(null);
     setHeadLice(null);
+    setHairFallIntensity(null);
+    setHairFallDuration(null);
+    setWashFrequency(null);
+    setOilFrequency(null);
+    setScalpType(null);
+    setRecentTrigger(null);
+    setRinseTemperature(null);
     setReport(null);
     setErrorMsg(null);
     setStep('instructions');
@@ -251,8 +362,8 @@ export const HairAssessment: React.FC = () => {
         displayReport.uniqueResultCode || 'hair-assessment-report'
       );
     } catch (error) {
-      console.error('Could not download hair report PDF:', error);
-      setErrorMsg(t.pdfDownloadFailed);
+      logClientError('Hair report PDF download failed', error);
+      setErrorMsg(getInternalErrorMessage(language));
     } finally {
       setIsSavingPdf(false);
     }
@@ -373,14 +484,6 @@ export const HairAssessment: React.FC = () => {
                   {language === 'ta'
                     ? 'இது வரையறுக்கப்பட்ட பார்வை மட்டுமே; நோயைக் கண்டறிவதல்ல.'
                     : 'This provides limited observation and does not diagnose disease.'}
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-amber-600 dark:text-amber-400 font-bold shrink-0 leading-none mt-0.5">•</span>
-                <span>
-                  {language === 'ta'
-                    ? 'உங்கள் புகைப்படமும் மதிப்பீட்டு பதில்களும் Google Gemini API-க்கு அனுப்பப்படுகின்றன. இலவச அடுக்கில், சமர்ப்பிக்கப்பட்ட உள்ளடக்கம் Google தயாரிப்புகளை மேம்படுத்தப் பயன்படுத்தப்படலாம்; இந்த ஆப் புகைப்படத்தை உங்கள் அறிக்கையுடன் சேமிப்பதில்லை.'
-                    : 'Your photo and assessment answers are sent to the Google Gemini API. On the free tier, submitted content may be used to improve Google products; this app does not save the photo with your report.'}
                 </span>
               </li>
             </ul>
@@ -551,9 +654,17 @@ export const HairAssessment: React.FC = () => {
               )}
             </div>
             {verificationData?.description && (
-              <p className="mt-1.5 text-[11px] leading-5 text-zinc-700 dark:text-zinc-300">
-                {verificationData.description}
-              </p>
+              <div className="mt-1.5 text-[11px] leading-5 text-zinc-700 dark:text-zinc-300">
+                <p>
+                  {language === 'ta' ? 'படத்தில் காணப்பட்ட நிலை:' : 'Visual hair stage:'}{' '}
+                  <strong>
+                    {verificationData.hairStage
+                      ? `${verificationData.hairStage}/7 — ${getHairStageLabel(verificationData.hairStage, language)}`
+                      : ''}
+                  </strong>
+                </p>
+                <p>{verificationData.description}</p>
+              </div>
             )}
           </div>
 
@@ -723,6 +834,87 @@ export const HairAssessment: React.FC = () => {
               </button>
             </div>
           </div>
+
+          <HairChoiceQuestion
+            title={t.qHairFallIntensityTitle}
+            value={hairFallIntensity}
+            onChange={setHairFallIntensity}
+            options={[
+              { value: 'none', label: t.qHairFallNone },
+              { value: 'mild', label: t.qHairFallMild },
+              { value: 'moderate', label: t.qHairFallModerate },
+              { value: 'severe', label: t.qHairFallSevere },
+            ]}
+          />
+
+          <HairChoiceQuestion
+            title={t.qHairFallDurationTitle}
+            value={hairFallDuration}
+            onChange={setHairFallDuration}
+            options={[
+              { value: 'under1month', label: t.qDurationUnder1Month },
+              { value: '1to3months', label: t.qDuration1To3Months },
+              { value: '3to6months', label: t.qDuration3To6Months },
+              { value: 'over6months', label: t.qDurationOver6Months },
+            ]}
+          />
+
+          <HairChoiceQuestion
+            title={t.qWashFrequencyTitle}
+            value={washFrequency}
+            onChange={setWashFrequency}
+            options={[
+              { value: '0to1', label: t.qWash0To1 },
+              { value: '2to3', label: t.qWash2To3 },
+              { value: '4to5', label: t.qWash4To5 },
+              { value: '6to7', label: t.qWash6To7 },
+            ]}
+          />
+
+          <HairChoiceQuestion
+            title={t.qOilFrequencyTitle}
+            value={oilFrequency}
+            onChange={setOilFrequency}
+            options={[
+              { value: 'never', label: t.qOilNever },
+              { value: 'once', label: t.qOilOnce },
+              { value: '2to3', label: t.qOil2To3 },
+              { value: '4plus', label: t.qOil4Plus },
+            ]}
+          />
+
+          <HairChoiceQuestion
+            title={t.qScalpTypeTitle}
+            value={scalpType}
+            onChange={setScalpType}
+            options={[
+              { value: 'dry', label: t.qScalpDry },
+              { value: 'normal', label: t.qScalpNormal },
+              { value: 'oily', label: t.qScalpOily },
+              { value: 'unsure', label: t.unsure },
+            ]}
+          />
+
+          <HairChoiceQuestion
+            title={t.qRecentTriggerTitle}
+            value={recentTrigger}
+            onChange={setRecentTrigger}
+            options={[
+              { value: 'no', label: t.no },
+              { value: 'yes', label: t.yes },
+            ]}
+          />
+
+          <HairChoiceQuestion
+            title={t.qRinseTemperatureTitle}
+            value={rinseTemperature}
+            onChange={setRinseTemperature}
+            options={[
+              { value: 'cold', label: t.qRinseCold },
+              { value: 'normal', label: t.qRinseNormal },
+              { value: 'hot', label: t.qRinseHot },
+            ]}
+          />
           </div>
 
           {/* Submit Action */}
@@ -790,6 +982,11 @@ export const HairAssessment: React.FC = () => {
                     {displayReport.healthScore}
                     <span className="text-xs text-zinc-600 dark:text-zinc-400 font-normal">/100</span>
                   </div>
+                  <div className="mt-1 text-[10px] text-zinc-600 dark:text-zinc-400">
+                    {language === 'ta'
+                      ? `முடி நிலை ${displayReport.hairStageScore}/40 · கேள்விகள் ${displayReport.symptomScore}/60`
+                      : `Hair stage ${displayReport.hairStageScore}/40 · Questions ${displayReport.symptomScore}/60`}
+                  </div>
                 </div>
                 <div className="w-12 h-12 rounded-full border-4 border-amber-400/40 border-t-lime-500 flex items-center justify-center font-bold text-xs text-zinc-800 dark:text-zinc-200">
                   {displayReport.healthScore >= 75
@@ -799,6 +996,27 @@ export const HairAssessment: React.FC = () => {
                     : language === 'ta' ? 'கவனம்' : 'Alert'}
                 </div>
               </div>
+            </div>
+
+            <div className="mt-5 p-4 rounded-xl bg-lime-500/5 border border-lime-500/20">
+              <div className="text-[11px] uppercase font-bold tracking-wider text-zinc-600 dark:text-zinc-400 mb-1">
+                {language === 'ta' ? 'பட அடிப்படையிலான முடி நிலை' : 'Image-based hair coverage stage'}
+              </div>
+              <div className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                {language === 'ta' ? 'நிலை' : 'Stage'} {displayReport.hairStage}/7 —{' '}
+                {getHairStageLabel(displayReport.hairStage, language)}
+                <span className="ml-2 font-semibold text-lime-700 dark:text-lime-300">
+                  ({displayReport.hairStageScore}/40)
+                </span>
+              </div>
+              <p className="mt-1 text-xs text-zinc-700 dark:text-zinc-300">
+                {displayReport.hairStageDescription}
+              </p>
+              <p className="mt-2 text-[10px] text-zinc-600 dark:text-zinc-400">
+                {language === 'ta'
+                  ? 'இது புகைப்படத்தில் தெரியும் முடி அடர்த்தியின் AI மதிப்பீடு மட்டுமே; மருத்துவ நோயறிதல் அல்ல.'
+                  : 'This is an AI estimate of visible hair coverage in the photo, not a medical diagnosis.'}
+              </p>
             </div>
 
             {/* Primary Condition Diagnostic Badge */}
