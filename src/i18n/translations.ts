@@ -10,6 +10,12 @@ export interface Translations {
   navEye: string;
   navHistory: string;
   navLogout: string;
+  reportGenerated: string;
+  loginSuccess: string;
+  sessionExpired: string;
+  signOutConfirmTitle: string;
+  signOutConfirmMessage: string;
+  cancel: string;
   languageName: string;
 
   // Auth
@@ -22,6 +28,8 @@ export interface Translations {
   verifyOtp: string;
   resendOtp: string;
   resendIn: string;
+  otpResendBlocked: string;
+  otpVerificationPaused: string;
   otpSent: string;
   signInWithGoogle: string;
   googleSignInUnavailable: string;
@@ -297,6 +305,12 @@ export const translations: Record<Language, Translations> = {
     navEye: 'Eye Checkup',
     navHistory: 'Past Reports',
     navLogout: 'Sign Out',
+    reportGenerated: 'Report generated successfully.',
+    loginSuccess: 'Signed in successfully.',
+    sessionExpired: 'You were signed out after 30 minutes without API activity.',
+    signOutConfirmTitle: 'Sign out of VitaSyn?',
+    signOutConfirmMessage: 'You will need to sign in again to access your account.',
+    cancel: 'Cancel',
     languageName: 'தமிழ் (Tamil)',
 
     // Auth
@@ -309,6 +323,8 @@ export const translations: Record<Language, Translations> = {
     verifyOtp: 'Verify and sign in',
     resendOtp: 'Resend OTP',
     resendIn: 'Resend in',
+    otpResendBlocked: 'OTP resends are paused on this network.',
+    otpVerificationPaused: 'Too many incorrect codes. OTP verification is temporarily paused.',
     otpSent: 'Use OTP 123456 to verify your phone number.',
     signInWithGoogle: 'Continue with Google',
     googleSignInUnavailable: 'Google sign-in is not configured',
@@ -606,6 +622,12 @@ export const translations: Record<Language, Translations> = {
     navEye: 'கண் பரிசோதனை',
     navHistory: 'கடந்த அறிக்கைகள்',
     navLogout: 'வெளியேறு',
+    reportGenerated: 'அறிக்கை வெற்றிகரமாக உருவாக்கப்பட்டது.',
+    loginSuccess: 'வெற்றிகரமாக உள்நுழைந்துள்ளீர்கள்.',
+    sessionExpired: '30 நிமிடங்கள் API செயல்பாடு இல்லாததால் வெளியேற்றப்பட்டீர்கள்.',
+    signOutConfirmTitle: 'VitaSyn-இலிருந்து வெளியேறவா?',
+    signOutConfirmMessage: 'உங்கள் கணக்கை அணுக மீண்டும் உள்நுழைய வேண்டும்.',
+    cancel: 'ரத்துசெய்',
     languageName: 'English',
 
     // Auth - Tamil
@@ -618,6 +640,8 @@ export const translations: Record<Language, Translations> = {
     verifyOtp: 'சரிபார்த்து உள்நுழையவும்',
     resendOtp: 'OTP மீண்டும் அனுப்பு',
     resendIn: 'மீண்டும் அனுப்ப',
+    otpResendBlocked: 'இந்த நெட்வொர்க்கில் OTP மீண்டும் அனுப்புவது தற்காலிகமாக நிறுத்தப்பட்டுள்ளது.',
+    otpVerificationPaused: 'தவறான குறியீடுகள் அதிகம். OTP சரிபார்ப்பு தற்காலிகமாக நிறுத்தப்பட்டுள்ளது.',
     otpSent: 'தொலைபேசி எண்ணைச் சரிபார்க்க 123456 OTP-ஐ உள்ளிடவும்.',
     signInWithGoogle: 'Google மூலம் தொடரவும்',
     googleSignInUnavailable: 'Google உள்நுழைவு அமைக்கப்படவில்லை',

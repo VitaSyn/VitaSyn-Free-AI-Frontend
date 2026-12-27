@@ -1,13 +1,15 @@
 import React, { useMemo, useRef, useState } from 'react';
 import {
   Eye,
-  AlertTriangle,
   RotateCcw,
   Download,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { useThemeLanguage } from '../../context/ThemeLanguageContext';
 import { useAuth } from '../../context/AuthContext';
+import { useToast } from '../../context/useToast';
+import { authenticatedFetch } from '../../api/authenticatedFetch';
+import { createEyeAnalysisRequest } from '../../api/assessmentRequests';
 import { localizeReport } from '../../utils/reportTranslator';
 import { downloadReportPdf } from '../../utils/downloadReportPdf';
 import { getInternalErrorMessage, getServerErrorMessage, logClientError } from '../../utils/errorHandling';
@@ -23,6 +25,7 @@ import {
   EYE_MODE_ORDER,
   READING_STAGE_COUNT,
   emptyYesNoAnswers,
+  hasCompleteYesNoAnswers,
   type EyeMode,
   type ScreenTimeOption,
   type YesNoAnswers,
@@ -38,6 +41,7 @@ const emptyEyeScores = (): EyeScores => ({ left: 0, right: 0, both: 0 });
 export const EyeAssessment: React.FC = () => {
   const { t, apiUrl, language } = useThemeLanguage();
   const { token } = useAuth();
+  const { notify } = useToast();
   const isTamil = language === 'ta';
 
   const [phase, setPhase] = useState<Phase>('pretest');
@@ -61,7 +65,9 @@ export const EyeAssessment: React.FC = () => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [report, setReport] = useState<any>(null);
   const [isAnalyzing, setIsAnalyzing] = useState<boolean>(false);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const setErrorMsg = (message: string | null) => {
+    if (message) notify(message, 'error');
+  };
   const [isSavingPdf, setIsSavingPdf] = useState(false);
   const reportPdfRef = useRef<HTMLDivElement>(null);
 
@@ -111,42 +117,27 @@ export const EyeAssessment: React.FC = () => {
     setAnswers((prev) => ({ ...prev, [key]: value }));
   };
 
-  const totalAcuityScore = eyeScores.left + eyeScores.right + eyeScores.both;
-
   const submitEyeAssessment = async () => {
+    if (screenTime === null || !hasCompleteYesNoAnswers(answers)) {
+      setErrorMsg(isTamil ? 'அனைத்துக் கேள்விகளுக்கும் பதிலளிக்கவும்.' : 'Please answer all assessment questions.');
+      return;
+    }
     setIsAnalyzing(true);
     setErrorMsg(null);
 
     try {
-      const symptomCount = [
-        answers.phoneAtNight,
-        answers.eyeIrritation,
-        answers.wateryEyes,
-        answers.headache,
-        answers.blurryVision,
-      ].filter((v) => v === true).length;
-
-      const payload = {
+      const payload = createEyeAnalysisRequest({
         colorStagesPassed,
         colorPoints: colorScore,
-        acuityScore: totalAcuityScore,
-        dryEyes: answers.eyeIrritation === true || answers.wateryEyes === true,
-        havePower: false,
-        powerType: 'none',
         screenTime,
-        usingPhoneAtNight: answers.phoneAtNight === true,
-        eyeIrritationDuringTest: answers.eyeIrritation === true,
-        wateryEyesDuringTest: answers.wateryEyes === true,
-        headacheAfterScreenUse: answers.headache === true,
-        blurryVisionAfterProlongedUse: answers.blurryVision === true,
-        symptomCount,
         leftEyeScore: eyeScores.left,
         rightEyeScore: eyeScores.right,
         bothEyesScore: eyeScores.both,
+        answers,
         language,
-      };
+      });
 
-      const res = await fetch(`${apiUrl}/api/eye/analyze`, {
+      const res = await authenticatedFetch(apiUrl, `${apiUrl}/api/eye/analyze`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -160,9 +151,10 @@ export const EyeAssessment: React.FC = () => {
       if (data.success && data.report) {
         setReport(data.report);
         setPhase('report');
+        notify(t.reportGenerated, 'success');
 
         if (token) {
-          fetch(`${apiUrl}/api/auth/add-result`, {
+          authenticatedFetch(apiUrl, `${apiUrl}/api/auth/add-result`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -248,13 +240,6 @@ export const EyeAssessment: React.FC = () => {
           {t.eyeSubtitle}
         </p>
       </div>
-
-      {errorMsg && (
-        <div className="page-fit-band mb-2 p-3 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-700 text-xs flex items-center gap-2">
-          <AlertTriangle className="w-4 h-4 shrink-0" />
-          <span>{errorMsg}</span>
-        </div>
-      )}
 
       <div className="mt-2 w-full">
         {/* STEP 0: SAMPLE / PRE-TEST PAGE */}

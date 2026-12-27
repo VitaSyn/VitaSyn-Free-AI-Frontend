@@ -16,6 +16,8 @@ import {
 } from 'lucide-react';
 import { useThemeLanguage } from '../../context/ThemeLanguageContext';
 import { useAuth } from '../../context/AuthContext';
+import { useToast } from '../../context/useToast';
+import { authenticatedFetch } from '../../api/authenticatedFetch';
 import { localizeReport } from '../../utils/reportTranslator';
 import { downloadReportPdf } from '../../utils/downloadReportPdf';
 import { getInternalErrorMessage, logClientError } from '../../utils/errorHandling';
@@ -59,19 +61,19 @@ interface HistoryModalProps {
 export const HistoryModal: React.FC<HistoryModalProps> = () => {
   const { t, apiUrl, language } = useThemeLanguage();
   const { token } = useAuth();
+  const { notify } = useToast();
   const [records, setRecords] = useState<AssessmentRecord[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [selectedRecord, setSelectedRecord] = useState<AssessmentRecord | null>(null);
   const [filter, setFilter] = useState<'all' | 'hair' | 'eye'>('all');
   const [isSavingPdf, setIsSavingPdf] = useState(false);
-  const [pdfError, setPdfError] = useState('');
   const reportPdfRef = useRef<HTMLDivElement>(null);
 
   const fetchRecords = async () => {
     setLoading(true);
     try {
       // First try to fetch from /api/history
-      const res = await fetch(`${apiUrl}/api/history`, {
+      const res = await authenticatedFetch(apiUrl, `${apiUrl}/api/history`, {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       });
       const data = await res.json();
@@ -199,7 +201,6 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
     if (!selectedRecord || !reportPdfRef.current) return;
 
     setIsSavingPdf(true);
-    setPdfError('');
     try {
       await downloadReportPdf(
         reportPdfRef.current,
@@ -207,7 +208,7 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
       );
     } catch (error) {
       logClientError('Saved report PDF download failed', error);
-      setPdfError(getInternalErrorMessage(language));
+      notify(getInternalErrorMessage(language), 'error');
     } finally {
       setIsSavingPdf(false);
     }
@@ -287,7 +288,6 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
                 key={item._id}
                 onClick={() => {
                   setSelectedRecord(item);
-                  setPdfError('');
                 }}
                 className="p-3.5 sm:p-4 rounded-xl bg-white border border-slate-200 hover:border-blue-400/50 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between touch-manipulation active:scale-[0.99]"
               >
@@ -371,7 +371,6 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
                   t={t}
                   isTamil={language === 'ta'}
                 />
-                {pdfError && <p role="alert" className="text-sm text-blue-700">{pdfError}</p>}
                 <div
                   data-pdf-ignore
                   className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-200 "
@@ -545,7 +544,6 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
             )}
 
             {/* Modal Actions */}
-            {pdfError && <p role="alert" className="text-sm text-blue-700">{pdfError}</p>}
             <div data-pdf-ignore className="mt-4 pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2.5">
               <button
                 onClick={saveSelectedReportPdf}

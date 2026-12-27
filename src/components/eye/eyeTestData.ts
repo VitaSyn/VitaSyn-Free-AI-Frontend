@@ -63,3 +63,8 @@ export const emptyYesNoAnswers = (): YesNoAnswers => ({
   headache: null,
   blurryVision: null,
 });
+
+export const hasCompleteYesNoAnswers = (
+  answers: YesNoAnswers,
+): answers is Record<YesNoKey, boolean> =>
+  YES_NO_QUESTION_KEYS.every((key) => answers[key] !== null);

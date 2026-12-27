@@ -2,6 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { AuthenticateWithRedirectCallback } from '@clerk/react';
 import { ThemeLanguageProvider, useThemeLanguage } from './context/ThemeLanguageContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { ToastProvider } from './context/ToastContext';
+import { useToast } from './context/useToast';
+import { authenticatedFetch } from './api/authenticatedFetch';
 import { Sidebar } from './components/layout/Sidebar';
 import { Header } from './components/layout/Header';
 import { WelcomeView } from './components/welcome/WelcomeView';
@@ -14,6 +17,7 @@ import { getServerErrorMessage, logClientError } from './utils/errorHandling';
 const ProfileCompletionModal: React.FC<{ token: string }> = ({ token }) => {
   const { apiUrl, language } = useThemeLanguage();
   const { login } = useAuth();
+  const { notify } = useToast();
   const copy = language === 'ta'
     ? {
       title: 'உங்கள் சுயவிவரத்தை முடிக்கவும்',
@@ -38,7 +42,9 @@ const ProfileCompletionModal: React.FC<{ token: string }> = ({ token }) => {
   const [name, setName] = useState('');
   const [age, setAge] = useState('');
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const setError = (message: string) => {
+    if (message) notify(message, 'error');
+  };
   const parsedAge = Number(age);
   const isProfileValid = Boolean(
     name.trim() &&
@@ -57,7 +63,7 @@ const ProfileCompletionModal: React.FC<{ token: string }> = ({ token }) => {
     setLoading(true);
     setError('');
     try {
-      const response = await fetch(`${apiUrl}/api/auth/profile`, {
+      const response = await authenticatedFetch(apiUrl, `${apiUrl}/api/auth/profile`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -92,11 +98,6 @@ const ProfileCompletionModal: React.FC<{ token: string }> = ({ token }) => {
         <p className="mt-2 text-sm text-slate-700 ">
           {copy.description}
         </p>
-        {error && (
-          <div role="alert" className="mt-4 rounded-xl border border-blue-500/20 bg-blue-500/10 p-3 text-sm text-blue-700 ">
-            {error}
-          </div>
-        )}
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div>
             <label htmlFor="profile-name" className="mb-1.5 block text-sm font-semibold text-slate-700 ">
@@ -184,12 +185,7 @@ const AppContent: React.FC = () => {
   const { isAuthenticated, user, token, hasAcceptedAgeNotice, acceptAgeNotice } = useAuth();
   const [currentTab, setCurrentTab] = useState<'welcome' | 'hair' | 'eye' | 'history'>('welcome');
   // Auto-collapse sidebar on mobile and tablet screens (< 1024px)
-  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      return window.innerWidth >= 1024;
-    }
-    return false;
-  });
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   // Handle responsive resize (e.g. tablet orientation change)
   useEffect(() => {
@@ -197,7 +193,7 @@ const AppContent: React.FC = () => {
     const handleResize = () => {
       clearTimeout(timeoutId);
       timeoutId = setTimeout(() => {
-        if (window.innerWidth < 1024) {
+        if (window.innerWidth >= 1024) {
           setIsSidebarOpen(false);
         }
       }, 150);
@@ -273,9 +269,11 @@ const AppContent: React.FC = () => {
 const App: React.FC = () => {
   return (
     <ThemeLanguageProvider>
-      <AuthProvider>
-        <AppContent />
-      </AuthProvider>
+      <ToastProvider>
+        <AuthProvider>
+          <AppContent />
+        </AuthProvider>
+      </ToastProvider>
     </ThemeLanguageProvider>
   );
 };

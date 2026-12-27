@@ -1,10 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useAuth as useClerkAuth, useUser } from '@clerk/react';
 import { useSignIn } from '@clerk/react/legacy';
-import { Eye, EyeOff, LogIn, Sparkles, ExternalLink, KeyRound, Smartphone, Mail, ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { Eye, EyeOff, LogIn, Sparkles, ExternalLink, KeyRound, Smartphone, Mail, ArrowLeft } from 'lucide-react';
 import { siApple } from 'simple-icons';
 import { useThemeLanguage } from '../../context/ThemeLanguageContext';
 import { useAuth } from '../../context/AuthContext';
+import { useToast } from '../../context/useToast';
 import { getInternalErrorMessage, getServerErrorMessage, logClientError } from '../../utils/errorHandling';
 import { BrandLogo } from '../common/BrandLogo';
 
@@ -36,9 +37,20 @@ function isValidLoginEmail(value: string) {
   ) && (labels.at(-1)?.length || 0) >= 2;
 }
 
+function positiveSeconds(value: unknown): number {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0
+    ? Math.ceil(value)
+    : 0;
+}
+
+function formatWait(seconds: number): string {
+  return seconds >= 3600 ? `${Math.ceil(seconds / 3600)}h` : `${seconds}s`;
+}
+
 export const AuthPage: React.FC = () => {
   const { t, apiUrl, language, toggleLanguage } = useThemeLanguage();
   const { login } = useAuth();
+  const { notify } = useToast();
   const { getToken } = useClerkAuth();
   const { isLoaded: isSignInLoaded, signIn } = useSignIn();
   const { isSignedIn, user: clerkUser } = useUser();
@@ -47,8 +59,12 @@ export const AuthPage: React.FC = () => {
   const [mode, setMode] = useState<AuthMode>('login');
   const [forgotStep, setForgotStep] = useState<ForgotStep>(1);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
+  const setError = useCallback((message: string) => {
+    if (message) notify(message, 'error');
+  }, [notify]);
+  const setSuccess = useCallback((message: string) => {
+    if (message) notify(message, 'success');
+  }, [notify]);
   const [showPass, setShowPass] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const getApiErrorMessage = (status: number, data: { message?: string }, fallback: string) => {
@@ -63,6 +79,8 @@ export const AuthPage: React.FC = () => {
   const [loginInput, setLoginInput] = useState('');
   const [otpSent, setOtpSent] = useState(false);
   const [resendSeconds, setResendSeconds] = useState(0);
+  const [resendBlockedSeconds, setResendBlockedSeconds] = useState(0);
+  const [verificationBlockedSeconds, setVerificationBlockedSeconds] = useState(0);
   const clerkSyncing = useRef(false);
   const syncedClerkUser = useRef('');
   const [clerkSyncAttempt, setClerkSyncAttempt] = useState(0);
@@ -84,10 +102,47 @@ export const AuthPage: React.FC = () => {
   const [confirmNewPassword, setConfirmNewPassword] = useState('');
 
   useEffect(() => {
-    if (resendSeconds <= 0) return;
-    const timer = window.setTimeout(() => setResendSeconds((seconds) => Math.max(0, seconds - 1)), 1000);
+    if (resendSeconds <= 0 && resendBlockedSeconds <= 0 && verificationBlockedSeconds <= 0) return;
+    const timer = window.setTimeout(() => {
+      setResendSeconds((seconds) => Math.max(0, seconds - 1));
+      setResendBlockedSeconds((seconds) => Math.max(0, seconds - 1));
+      setVerificationBlockedSeconds((seconds) => Math.max(0, seconds - 1));
+    }, 1000);
     return () => window.clearTimeout(timer);
-  }, [resendSeconds]);
+  }, [resendSeconds, resendBlockedSeconds, verificationBlockedSeconds]);
+
+  useEffect(() => {
+    let cancelled = false;
+    const loadOtpStatus = async () => {
+      try {
+        const response = await fetch(`${apiUrl}/api/auth/otp/status`);
+        const data = await response.json();
+        if (!response.ok || !data.success) throw new Error('Could not load OTP status.');
+        if (cancelled) return;
+        const resendBlocked = positiveSeconds(data.resendBlockedSeconds);
+        const verificationBlocked = positiveSeconds(data.verificationBlockedSeconds);
+        setResendBlockedSeconds(resendBlocked);
+        setVerificationBlockedSeconds(verificationBlocked);
+        if (resendBlocked > 0) notify(t.otpResendBlocked, 'info');
+        if (verificationBlocked > 0) notify(t.otpVerificationPaused, 'info');
+      } catch (err) {
+        logClientError('OTP status check failed', err);
+      }
+    };
+    void loadOtpStatus();
+    return () => {
+      cancelled = true;
+    };
+  }, [apiUrl, notify, t.otpResendBlocked, t.otpVerificationPaused]);
+
+  const applyOtpRestriction = (data: { code?: string; retryAfterSeconds?: number }) => {
+    const retryAfter = positiveSeconds(data.retryAfterSeconds);
+    if (data.code === 'OTP_RESEND_LIMIT') {
+      setResendBlockedSeconds(retryAfter);
+    } else if (data.code === 'OTP_IP_LOCKED') {
+      setVerificationBlockedSeconds(retryAfter);
+    }
+  };
 
   useEffect(() => {
     if (!isSignedIn || !clerkUser || clerkSyncing.current || syncedClerkUser.current === clerkUser.id) return;
@@ -110,6 +165,7 @@ export const AuthPage: React.FC = () => {
         }
         syncedClerkUser.current = clerkUser.id;
         login(data.user, data.token);
+        notify(t.loginSuccess, 'success');
       } catch (err) {
         logClientError('Social sign-in failed', err);
         setError(getInternalErrorMessage(language));
@@ -120,7 +176,7 @@ export const AuthPage: React.FC = () => {
     };
 
     void exchangeClerkSession();
-  }, [apiUrl, clerkSyncAttempt, clerkUser, getToken, isSignedIn, language, login]);
+  }, [apiUrl, clerkSyncAttempt, clerkUser, getToken, isSignedIn, language, login, notify, setError, t.loginSuccess]);
 
   // Switch modes
   const changeMode = (m: AuthMode) => {
@@ -138,6 +194,15 @@ export const AuthPage: React.FC = () => {
   // 1. Handle Login
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (resendBlockedSeconds > 0 || verificationBlockedSeconds > 0 || (otpSent && resendSeconds > 0)) {
+      notify(
+        verificationBlockedSeconds > 0
+          ? t.otpVerificationPaused
+          : resendBlockedSeconds > 0 ? t.otpResendBlocked : `${t.resendIn} ${resendSeconds}s`,
+        'info'
+      );
+      return;
+    }
     const identifier = loginInput.trim();
     const isPhone = isPhoneLogin(identifier);
     if (
@@ -160,12 +225,18 @@ export const AuthPage: React.FC = () => {
       });
       const data = await res.json();
       if (!res.ok || !data.success) {
+        applyOtpRestriction(data);
         setError(getApiErrorMessage(res.status, data, isPhone ? t.invalidPhone : t.invalidOtp));
         return;
       }
       setOtp('');
       setOtpSent(true);
       setResendSeconds(120);
+      const resendBlocked = positiveSeconds(data.resendBlockedSeconds);
+      if (resendBlocked > 0) {
+        setResendBlockedSeconds(resendBlocked);
+        notify(t.otpResendBlocked, 'info');
+      }
       setSuccess(isPhone
         ? t.otpSent
         : language === 'ta' ? 'OTP உங்கள் மின்னஞ்சலுக்கு அனுப்பப்பட்டது.' : 'OTP sent to your email.');
@@ -179,6 +250,10 @@ export const AuthPage: React.FC = () => {
 
   const handleOtpVerify = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (verificationBlockedSeconds > 0) {
+      notify(t.otpVerificationPaused, 'info');
+      return;
+    }
     const identifier = loginInput.trim();
     if (!/^\d{6}$/.test(otp.trim())) {
       setError(t.invalidOtp);
@@ -195,7 +270,9 @@ export const AuthPage: React.FC = () => {
       const data = await response.json();
       if (response.ok && data.success) {
         login(data.user, data.token);
+        notify(t.loginSuccess, 'success');
       } else {
+        applyOtpRestriction(data);
         setError(getApiErrorMessage(response.status, data, t.invalidOtp));
       }
     } catch (err) {
@@ -265,6 +342,7 @@ export const AuthPage: React.FC = () => {
       const data = await res.json();
       if (res.ok && data.success) {
         login(data.user, data.token);
+        notify(t.loginSuccess, 'success');
       } else {
         if (data.code === 'EMAIL_EXISTS') {
           setError(t.userAlreadyExistsTryLogin);
@@ -312,6 +390,13 @@ export const AuthPage: React.FC = () => {
   // 4. Handle Forgot Password - Step 2: Verify Phone (Last 4 Digits) & Send 5-Minute OTP
   const handleVerifyPhone = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (resendBlockedSeconds > 0 || verificationBlockedSeconds > 0) {
+      notify(
+        verificationBlockedSeconds > 0 ? t.otpVerificationPaused : t.otpResendBlocked,
+        'info'
+      );
+      return;
+    }
     if (!last4Digits.trim() || last4Digits.trim().length !== 4) {
       setError(language === 'ta' ? '4-இலக்க எண்ணை சரியாக உள்ளிடவும்.' : 'Please enter 4 digits.');
       return;
@@ -329,6 +414,7 @@ export const AuthPage: React.FC = () => {
         setSuccess(language === 'ta' ? '6-இலக்க OTP உங்கள் மின்னஞ்சலுக்கு அனுப்பப்பட்டது (5 நிமிடங்களுக்கு செல்லுபடியாகும்).' : '6-digit OTP sent to your registered email (valid for 5 minutes).');
         setForgotStep(3);
       } else {
+        applyOtpRestriction(data);
         setError(getApiErrorMessage(res.status, data, t.invalidMobile));
       }
     } catch (err) {
@@ -342,6 +428,10 @@ export const AuthPage: React.FC = () => {
   // 5. Handle Forgot Password - Step 3: Verify OTP
   const handleVerifyOtp = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (verificationBlockedSeconds > 0) {
+      notify(t.otpVerificationPaused, 'info');
+      return;
+    }
     if (!otp.trim() || otp.trim().length !== 6) {
       setError(language === 'ta' ? '6-இலக்க OTP-ஐ உள்ளிடவும்.' : 'Please enter the 6-digit OTP.');
       return;
@@ -360,6 +450,7 @@ export const AuthPage: React.FC = () => {
         setSuccess(language === 'ta' ? 'OTP சரிபார்க்கப்பட்டது. புதிய கடவுச்சொல்லை உள்ளிடவும்.' : 'OTP verified! Enter your new password.');
         setForgotStep(4);
       } else {
+        applyOtpRestriction(data);
         setError(getApiErrorMessage(res.status, data, t.invalidOtp));
       }
     } catch (err) {
@@ -373,6 +464,10 @@ export const AuthPage: React.FC = () => {
   // 6. Handle Forgot Password - Step 4: Reset Password
   const handleResetPassword = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (verificationBlockedSeconds > 0) {
+      notify(t.otpVerificationPaused, 'info');
+      return;
+    }
     if (!newPassword || !confirmNewPassword) {
       setError(t.fillAllFields);
       return;
@@ -407,6 +502,7 @@ export const AuthPage: React.FC = () => {
           changeMode('login');
         }, 1800);
       } else {
+        applyOtpRestriction(data);
         setError(getApiErrorMessage(res.status, data, t.invalidOtp));
       }
     } catch (err) {
@@ -451,19 +547,6 @@ export const AuthPage: React.FC = () => {
 
           {/* Form Card */}
           <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
-            {/* Status alerts */}
-            {error && (
-              <div className="mb-4 p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-700 text-xs font-medium">
-                {error}
-              </div>
-            )}
-            {success && (
-              <div className="mb-4 p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-700 text-xs font-medium flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 shrink-0" />
-                <span>{success}</span>
-              </div>
-            )}
-
             {/* Phone number or email sign-in */}
             {mode === 'login' && (
               <div className="space-y-4">
@@ -488,11 +571,17 @@ export const AuthPage: React.FC = () => {
                   </div>
                   <button
                     type="submit"
-                    disabled={loading || !loginInput.trim() || (otpSent && resendSeconds > 0)}
+                    disabled={loading || !loginInput.trim() || resendBlockedSeconds > 0 || verificationBlockedSeconds > 0 || (otpSent && resendSeconds > 0)}
                     className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
                   >
                     {loading ? <span className="animate-spin">⏳</span> : <Smartphone className="w-4 h-4" />}
-                    <span>{otpSent && resendSeconds > 0 ? `${t.resendIn} ${resendSeconds}s` : otpSent ? t.resendOtp : t.sendOtp}</span>
+                    <span>
+                      {resendBlockedSeconds > 0 && otpSent
+                        ? `${t.resendIn} ${formatWait(resendBlockedSeconds)}`
+                        : otpSent && resendSeconds > 0
+                          ? `${t.resendIn} ${resendSeconds}s`
+                          : otpSent ? t.resendOtp : t.sendOtp}
+                    </span>
                   </button>
                 </form>
 
@@ -516,7 +605,7 @@ export const AuthPage: React.FC = () => {
                     </div>
                     <button
                       type="submit"
-                      disabled={loading || otp.length !== 6}
+                      disabled={loading || verificationBlockedSeconds > 0 || otp.length !== 6}
                       className="w-full py-3 rounded-xl bg-blue-600 text-white font-bold text-sm transition-colors disabled:opacity-50"
                     >
                       {loading ? '...' : <><LogIn className="inline w-4 h-4 mr-2" />{t.verifyOtp}</>}
@@ -772,7 +861,7 @@ export const AuthPage: React.FC = () => {
                     </div>
                     <button
                       type="submit"
-                      disabled={loading}
+                      disabled={loading || resendBlockedSeconds > 0 || verificationBlockedSeconds > 0}
                       className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition-all cursor-pointer disabled:opacity-60"
                     >
                       {loading ? '...' : language === 'ta' ? 'மின்னஞ்சலை சரிபார்க்கவும்' : 'Verify Email'}
@@ -808,7 +897,7 @@ export const AuthPage: React.FC = () => {
 
                     <button
                       type="submit"
-                      disabled={loading}
+                      disabled={loading || resendBlockedSeconds > 0 || verificationBlockedSeconds > 0}
                       className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition-all cursor-pointer disabled:opacity-60"
                     >
                       {loading ? '...' : t.verifyPhoneBtn}
@@ -838,7 +927,7 @@ export const AuthPage: React.FC = () => {
 
                     <button
                       type="submit"
-                      disabled={loading}
+                      disabled={loading || verificationBlockedSeconds > 0}
                       className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition-all cursor-pointer disabled:opacity-60"
                     >
                       {loading ? '...' : t.verifyOtpBtn}
@@ -899,7 +988,7 @@ export const AuthPage: React.FC = () => {
 
                     <button
                       type="submit"
-                      disabled={loading}
+                      disabled={loading || verificationBlockedSeconds > 0}
                       className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition-all cursor-pointer disabled:opacity-60"
                     >
                       {loading ? '...' : t.resetPasswordBtn}

@@ -23,6 +23,9 @@ import {
 import confetti from 'canvas-confetti';
 import { useThemeLanguage } from '../../context/ThemeLanguageContext';
 import { useAuth } from '../../context/AuthContext';
+import { useToast } from '../../context/useToast';
+import { authenticatedFetch } from '../../api/authenticatedFetch';
+import { createHairAnalysisRequest } from '../../api/assessmentRequests';
 import { localizeReport } from '../../utils/reportTranslator';
 import { downloadReportPdf } from '../../utils/downloadReportPdf';
 import { getInternalErrorMessage, getServerErrorMessage, logClientError } from '../../utils/errorHandling';
@@ -93,7 +96,8 @@ function HairChoiceQuestion<T extends string>({
 
 export const HairAssessment: React.FC = () => {
   const { t, apiUrl, language } = useThemeLanguage();
-  const { token, logout } = useAuth();
+  const { token } = useAuth();
+  const { notify } = useToast();
 
   // Workflow states: 'instructions' | 'upload' | 'verifying' | 'rejected' | 'questions' | 'analyzing' | 'report'
   const [step, setStep] = useState<'instructions' | 'upload' | 'verifying' | 'rejected' | 'questions' | 'analyzing' | 'report'>('instructions');
@@ -129,7 +133,9 @@ export const HairAssessment: React.FC = () => {
   // Final Generated Report
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [report, setReport] = useState<any>(null);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const setErrorMsg = (message: string | null) => {
+    if (message) notify(message, 'error');
+  };
   const [isSavingPdf, setIsSavingPdf] = useState(false);
   const reportPdfRef = useRef<HTMLDivElement>(null);
 
@@ -175,7 +181,7 @@ export const HairAssessment: React.FC = () => {
         formData.append('imageBase64', imagePreview);
       }
 
-      const res = await fetch(`${apiUrl}/api/hair/verify`, {
+      const res = await authenticatedFetch(apiUrl, `${apiUrl}/api/hair/verify`, {
         method: 'POST',
         headers: token ? { Authorization: `Bearer ${token}` } : {},
         body: formData,
@@ -221,7 +227,12 @@ export const HairAssessment: React.FC = () => {
 
   // Step 2: Submit questions and generate report with AI
   const submitAnalysis = async () => {
-    if (!verificationData?.isHair || !verificationData.hairStage) {
+    if (
+      !verificationData ||
+      verificationData.isHair !== true ||
+      verificationData.hairStage === null ||
+      !verificationData.verificationToken?.trim()
+    ) {
       setErrorMsg(language === 'ta'
         ? 'அறிக்கையை உருவாக்குவதற்கு முன் தெளிவான முடி புகைப்படத்தைச் சரிபார்க்கவும்.'
         : 'Please verify a suitable hair photo before generating the report.');
@@ -253,7 +264,7 @@ export const HairAssessment: React.FC = () => {
     setErrorMsg(null);
 
     try {
-      const payload = {
+      const payload = createHairAnalysisRequest({
         dryness,
         growthRate,
         itching,
@@ -264,17 +275,15 @@ export const HairAssessment: React.FC = () => {
         washFrequency,
         oilFrequency,
         scalpType,
-        recentTrigger: recentTrigger === 'yes',
+        recentTrigger,
         rinseTemperature,
-        imageDescription: description,
-        hairStage: verificationData?.hairStage,
-        hairStageDescription: verificationData?.description || '',
-        isHairDetected: verificationData?.isHair === true,
-        verificationToken: verificationData?.verificationToken,
-        language,
-      };
+      }, {
+        hairStage: verificationData.hairStage,
+        description: verificationData.description,
+        verificationToken: verificationData.verificationToken,
+      }, description, language);
 
-      const res = await fetch(`${apiUrl}/api/hair/analyze`, {
+      const res = await authenticatedFetch(apiUrl, `${apiUrl}/api/hair/analyze`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -285,17 +294,17 @@ export const HairAssessment: React.FC = () => {
 
       const data = await res.json();
       if (res.status === 401) {
-        logout();
         return;
       }
 
       if (data.success && data.report && data.assessmentId) {
         setReport(data.report);
         setStep('report');
+        notify(t.reportGenerated, 'success');
 
         // Save result to user profile in MongoDB
         if (token) {
-          fetch(`${apiUrl}/api/auth/add-result`, {
+          authenticatedFetch(apiUrl, `${apiUrl}/api/auth/add-result`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -388,13 +397,6 @@ export const HairAssessment: React.FC = () => {
           {t.hairSubtitle}
         </p>
       </div>
-
-      {errorMsg && (
-        <div className="page-fit-band mb-2 p-3 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-700 text-xs flex items-center gap-2">
-          <AlertTriangle className="w-4 h-4 shrink-0" />
-          <span>{errorMsg}</span>
-        </div>
-      )}
 
       {step === 'instructions' && (
         <section className="w-full flex flex-col bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm">
