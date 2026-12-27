@@ -372,7 +372,9 @@ export const HairAssessment: React.FC = () => {
     try {
       await downloadReportPdf(
         reportPdfRef.current,
-        displayReport.uniqueResultCode || 'hair-assessment-report'
+        displayReport.uniqueResultCode || 'hair-assessment-report',
+        apiUrl,
+        token
       );
     } catch (error) {
       logClientError('Hair report PDF download failed', error);

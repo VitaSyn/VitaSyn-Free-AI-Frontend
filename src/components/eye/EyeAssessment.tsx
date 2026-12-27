@@ -215,7 +215,9 @@ export const EyeAssessment: React.FC = () => {
     try {
       await downloadReportPdf(
         reportPdfRef.current,
-        displayReport.uniqueResultCode || 'eye-assessment-report'
+        displayReport.uniqueResultCode || 'eye-assessment-report',
+        apiUrl,
+        token
       );
     } catch (error) {
       logClientError('Eye report PDF download failed', error);

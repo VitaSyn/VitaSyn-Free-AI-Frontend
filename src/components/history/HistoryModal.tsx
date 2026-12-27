@@ -204,7 +204,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
     try {
       await downloadReportPdf(
         reportPdfRef.current,
-        selectedRecord.scores.uniqueResultCode || `${selectedRecord.type}-assessment-report`
+        selectedRecord.scores.uniqueResultCode || `${selectedRecord.type}-assessment-report`,
+        apiUrl,
+        token
       );
     } catch (error) {
       logClientError('Saved report PDF download failed', error);

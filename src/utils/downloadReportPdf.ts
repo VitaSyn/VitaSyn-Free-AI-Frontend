@@ -1,145 +1,149 @@
-export async function downloadReportPdf(element: HTMLElement, filename: string) {
-  const { default: html2pdf } = await import('html2pdf.js');
-  const safeFilename = filename
-    .replace(/[<>:"/\\|?*\u0000-\u001f]/g, '-')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '') || 'assessment-report';
+import { authenticatedFetch } from '../api/authenticatedFetch';
 
-  const exportElement = element.cloneNode(true) as HTMLElement;
-  exportElement.style.position = 'fixed';
-  exportElement.style.left = '-10000px';
-  exportElement.style.top = '0';
-  exportElement.style.width = '640px';
-  exportElement.style.maxWidth = 'none';
-  exportElement.style.height = 'auto';
-  exportElement.style.maxHeight = 'none';
-  exportElement.style.overflow = 'visible';
-  exportElement.scrollTop = 0;
-  exportElement.scrollLeft = 0;
-  exportElement.querySelectorAll<HTMLElement>('*').forEach((child) => {
-    child.scrollTop = 0;
-    child.scrollLeft = 0;
+const MAX_REPORT_HTML_BYTES = 1_200_000;
+
+function getReportStyles(): string {
+  return Array.from(document.styleSheets)
+    .filter((sheet) => {
+      if (!sheet.href) return true;
+      return new URL(sheet.href, window.location.href).origin === window.location.origin;
+    })
+    .flatMap((sheet) => Array.from(sheet.cssRules, (rule) => rule.cssText))
+    .join('\n');
+}
+
+function createReportHtml(element: HTMLElement): string {
+  const clonedContainer = element.cloneNode(true) as HTMLElement;
+  const report = clonedContainer.matches('[data-pdf-report]')
+    ? clonedContainer
+    : clonedContainer.querySelector<HTMLElement>('[data-pdf-report]');
+  if (!report) throw new Error('Could not find the report content to export.');
+
+  report.querySelectorAll('[data-pdf-ignore]').forEach((item) => item.remove());
+  report.querySelectorAll('script, iframe, object, embed, link, base').forEach((item) => item.remove());
+  report.querySelectorAll<HTMLElement>('.truncate, [class*="line-clamp-"]').forEach((child) => {
+    child.style.setProperty('white-space', 'normal', 'important');
+    child.style.setProperty('overflow', 'visible', 'important');
+    child.style.setProperty('text-overflow', 'clip', 'important');
+    child.style.setProperty('-webkit-line-clamp', 'unset', 'important');
   });
-  document.body.appendChild(exportElement);
+  report.querySelectorAll<HTMLElement | SVGElement>('*').forEach((child) => {
+    for (const attribute of Array.from(child.attributes)) {
+      if (attribute.name.toLowerCase().startsWith('on') || attribute.name === 'srcdoc') {
+        child.removeAttribute(attribute.name);
+      }
+    }
+  });
 
-  let pdfBlob: Blob;
-  try {
-    pdfBlob = await html2pdf()
-      .set({
-        margin: [10, 10, 10, 10],
-        image: { type: 'jpeg', quality: 0.94 },
-        html2canvas: {
-          scale: 2.5,
-          useCORS: true,
-          backgroundColor: '#ffffff',
-          windowWidth: 640,
-          onclone: (clonedDocument: Document, clonedElement: HTMLElement) => {
-            const report = clonedElement.matches('[data-pdf-report]')
-              ? clonedElement
-              : clonedDocument.querySelector<HTMLElement>('.html2pdf__container [data-pdf-report]');
-            if (!report) throw new Error('Could not find the report content to export.');
+  report.classList.add('pdf-export-root');
+  Object.assign(report.style, {
+    position: 'static',
+    left: 'auto',
+    top: 'auto',
+    width: '680px',
+    maxWidth: 'none',
+    height: 'auto',
+    maxHeight: 'none',
+    overflow: 'visible',
+    padding: '32px',
+    margin: '0 auto',
+    backgroundColor: '#ffffff',
+    color: '#111827',
+    border: '0',
+    borderRadius: '0',
+    boxShadow: 'none',
+    boxSizing: 'border-box',
+  });
 
-            report.classList.add('pdf-export-root');
-            report.style.width = '640px';
-            report.style.maxWidth = 'none';
-            report.style.height = 'auto';
-            report.style.maxHeight = 'none';
-            report.style.overflow = 'visible';
-            report.style.position = 'static';
-            report.style.padding = '32px';
-            report.style.backgroundColor = '#ffffff';
-            report.style.color = '#111827';
-            report.style.border = '0';
-            report.style.borderRadius = '0';
-            report.style.boxShadow = 'none';
-            report.querySelectorAll('[data-pdf-ignore]').forEach((item) => item.remove());
+  const language = document.documentElement.lang === 'ta' ? 'ta' : 'en';
+  const html = `<!doctype html>
+    <html lang="${language}">
+      <head>
+        <meta charset="utf-8">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; font-src data:;">
+        <style>
+          ${getReportStyles()}
+          @page { size: A4; margin: 12mm; }
+          html, body { width: 100%; margin: 0; padding: 0; background: #fff !important; }
+          body { display: block !important; color: #111827; }
+          .pdf-export-root {
+            width: 680px !important;
+            max-width: none !important;
+            height: auto !important;
+            max-height: none !important;
+            overflow: visible !important;
+            position: static !important;
+            margin: 0 auto !important;
+            box-shadow: none !important;
+          }
+          [data-pdf-report] img, [data-pdf-report] svg { max-width: 100%; }
+          [data-pdf-report] h1, [data-pdf-report] h2, [data-pdf-report] h3,
+          [data-pdf-report] h4, [data-pdf-report] h5, [data-pdf-report] h6 {
+            break-after: avoid;
+            page-break-after: avoid;
+          }
+          [data-pdf-report] [data-pdf-answers],
+          [data-pdf-report] [data-pdf-answers-grid] > * {
+            break-inside: avoid;
+            page-break-inside: avoid;
+          }
+          * { box-sizing: border-box; }
+        </style>
+      </head>
+      <body>${report.outerHTML}</body>
+    </html>`;
 
-            const answers = report.querySelector<HTMLElement>('[data-pdf-answers]');
-            answers?.style.setProperty('break-inside', 'avoid', 'important');
-            answers?.querySelector<HTMLElement>('[data-pdf-answers-grid]')?.style.setProperty(
-              'grid-template-columns',
-              'minmax(0, 1fr)',
-              'important'
-            );
-            answers?.querySelectorAll<HTMLElement>('[data-pdf-answers-grid] > *').forEach((row) => {
-              row.style.setProperty('break-inside', 'avoid', 'important');
-            });
-            answers?.querySelectorAll<HTMLElement>('[data-pdf-answer-label]').forEach((label) => {
-              label.style.setProperty('white-space', 'normal', 'important');
-              label.style.setProperty('overflow', 'visible', 'important');
-              label.style.setProperty('text-overflow', 'clip', 'important');
-              label.style.setProperty('min-width', '0', 'important');
-              label.style.setProperty('line-height', '1.5', 'important');
-            });
-
-            const colorCanvas = clonedDocument.createElement('canvas');
-            colorCanvas.width = 1;
-            colorCanvas.height = 1;
-            const context = colorCanvas.getContext('2d', { willReadFrequently: true });
-            if (!context) throw new Error('Could not prepare report colors for PDF export.');
-
-            const normalizeColor = (color: string) => {
-              context.fillStyle = '#010203';
-              const initialColor = context.fillStyle;
-              context.fillStyle = color;
-              if (
-                context.fillStyle === initialColor &&
-                color.toLowerCase() !== '#010203' &&
-                color.toLowerCase() !== 'rgb(1, 2, 3)'
-              ) {
-                throw new Error(`Could not convert report color "${color}" for PDF export.`);
-              }
-              context.clearRect(0, 0, 1, 1);
-              context.fillRect(0, 0, 1, 1);
-              const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data;
-              return `rgba(${red}, ${green}, ${blue}, ${alpha / 255})`;
-            };
-
-            const elements = [report, ...report.querySelectorAll<HTMLElement | SVGElement>('*')];
-            for (const element of elements) {
-              const computed = clonedDocument.defaultView?.getComputedStyle(element);
-              if (!computed) throw new Error('Could not read report styles for PDF export.');
-              if (element instanceof HTMLElement) {
-                element.scrollTop = 0;
-                element.scrollLeft = 0;
-              }
-              for (let index = 0; index < computed.length; index++) {
-                const property = computed[index];
-                const value = computed.getPropertyValue(property);
-                if (!value || property.startsWith('--') || !/\b(?:oklab|oklch|lab|lch|color-mix|color)\(/i.test(value)) continue;
-                if (property.includes('color')) {
-                  element.style.setProperty(property, normalizeColor(value), 'important');
-                } else if (property.includes('shadow') || property === 'filter') {
-                  element.style.setProperty(property, 'none', 'important');
-                }
-              }
-              element.style.setProperty('background-image', 'none', 'important');
-              element.style.setProperty('box-shadow', 'none', 'important');
-              element.style.setProperty('text-shadow', 'none', 'important');
-              element.style.setProperty('filter', 'none', 'important');
-            }
-          },
-        },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-      })
-      .from(exportElement)
-      .outputPdf('blob');
-  } finally {
-    exportElement.remove();
+  if (new TextEncoder().encode(html).length > MAX_REPORT_HTML_BYTES) {
+    throw new Error('This report is too large to export as a PDF.');
   }
+  return html;
+}
 
-  if (!(pdfBlob instanceof Blob)) {
-    throw new Error('PDF generation did not return a downloadable file.');
-  }
-
-  const objectUrl = URL.createObjectURL(pdfBlob);
+function downloadBlob(blob: Blob, filename: string) {
+  const objectUrl = URL.createObjectURL(blob);
   const downloadLink = document.createElement('a');
   downloadLink.href = objectUrl;
-  downloadLink.download = `${safeFilename}.pdf`;
+  downloadLink.download = `${filename}.pdf`;
   downloadLink.hidden = true;
   document.body.appendChild(downloadLink);
   downloadLink.click();
   downloadLink.remove();
   window.setTimeout(() => URL.revokeObjectURL(objectUrl), 30_000);
+}
+
+export async function downloadReportPdf(
+  element: HTMLElement,
+  filename: string,
+  apiUrl: string,
+  token: string | null
+) {
+  if (!token) throw new Error('Please sign in again before exporting this report.');
+
+  const safeFilename = Array.from(filename, (character) => (
+    /[<>:"/\\|?*]/.test(character) || character.charCodeAt(0) < 32 ? '-' : character
+  )).join('')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '') || 'assessment-report';
+  const html = createReportHtml(element);
+  const response = await authenticatedFetch(apiUrl, `${apiUrl}/api/reports/pdf`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ html }),
+  });
+
+  if (!response.ok) {
+    const error = await response.json().catch(() => null) as { message?: string } | null;
+    throw new Error(error?.message || 'Could not generate the PDF. Please try again.');
+  }
+
+  const pdfBlob = await response.blob();
+  const signature = new Uint8Array(await pdfBlob.slice(0, 5).arrayBuffer());
+  if (new TextDecoder().decode(signature) !== '%PDF-') {
+    throw new Error('PDF generation did not return a valid document.');
+  }
+  downloadBlob(pdfBlob, safeFilename);
 }
