@@ -85,7 +85,7 @@ export const ThemeLanguageProvider: React.FC<{ children: React.ReactNode }> = ({
     setLanguage(nextLang);
   };
 
-  const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+  const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8080';
 
   return (
     <ThemeLanguageContext.Provider

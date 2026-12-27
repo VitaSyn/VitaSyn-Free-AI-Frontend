@@ -65,6 +65,7 @@ export const AuthPage: React.FC = () => {
   const [resendSeconds, setResendSeconds] = useState(0);
   const clerkSyncing = useRef(false);
   const syncedClerkUser = useRef('');
+  const [clerkSyncAttempt, setClerkSyncAttempt] = useState(0);
 
   // Register form
   const [regName, setRegName] = useState('');
@@ -77,7 +78,6 @@ export const AuthPage: React.FC = () => {
 
   // Forgot password form
   const [forgotEmail, setForgotEmail] = useState('');
-  const [phoneFirst6, setPhoneFirst6] = useState('');
   const [last4Digits, setLast4Digits] = useState('');
   const [otp, setOtp] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -92,8 +92,8 @@ export const AuthPage: React.FC = () => {
   useEffect(() => {
     if (!isSignedIn || !clerkUser || clerkSyncing.current || syncedClerkUser.current === clerkUser.id) return;
 
-    let cancelled = false;
     clerkSyncing.current = true;
+    setLoading(true);
     const exchangeClerkSession = async () => {
       try {
         const sessionToken = await getToken();
@@ -108,21 +108,19 @@ export const AuthPage: React.FC = () => {
           logClientError('Social sign-in verification failed', data);
           throw new Error('Social sign-in verification failed.');
         }
-        if (!cancelled) {
-          syncedClerkUser.current = clerkUser.id;
-          login(data.user, data.token);
-        }
+        syncedClerkUser.current = clerkUser.id;
+        login(data.user, data.token);
       } catch (err) {
         logClientError('Social sign-in failed', err);
-        if (!cancelled) setError(getInternalErrorMessage(language));
+        setError(getInternalErrorMessage(language));
       } finally {
         clerkSyncing.current = false;
+        setLoading(false);
       }
     };
 
     void exchangeClerkSession();
-    return () => { cancelled = true; };
-  }, [apiUrl, clerkUser, getToken, isSignedIn, language, login]);
+  }, [apiUrl, clerkSyncAttempt, clerkUser, getToken, isSignedIn, language, login]);
 
   // Switch modes
   const changeMode = (m: AuthMode) => {
@@ -210,6 +208,12 @@ export const AuthPage: React.FC = () => {
 
   const handleSocialSignIn = async (strategy: 'oauth_google' | 'oauth_apple') => {
     if (!isSignInLoaded) return;
+    if (isSignedIn) {
+      if (clerkSyncing.current) return;
+      setError('');
+      setClerkSyncAttempt((attempt) => attempt + 1);
+      return;
+    }
     setLoading(true);
     setError('');
     try {
@@ -230,6 +234,12 @@ export const AuthPage: React.FC = () => {
     e.preventDefault();
     if (!regName || !regEmail || !regPhone || !regAge || !regSex || !regPassword || !regConfirm) {
       setError(t.fillAllFields);
+      return;
+    }
+    if (regPassword.length < 12) {
+      setError(language === 'ta'
+        ? 'கடவுச்சொல் குறைந்தது 12 எழுத்துகள் இருக்க வேண்டும்.'
+        : 'Use a password with at least 12 characters.');
       return;
     }
     if (regPassword !== regConfirm) {
@@ -287,7 +297,6 @@ export const AuthPage: React.FC = () => {
       });
       const data = await res.json();
       if (data.success) {
-        setPhoneFirst6(data.phoneFirst6);
         setForgotStep(2);
       } else {
         setError(getApiErrorMessage(res.status, data, t.userEmailNotFound));
@@ -370,6 +379,12 @@ export const AuthPage: React.FC = () => {
     }
     if (newPassword !== confirmNewPassword) {
       setError(t.passwordMismatch);
+      return;
+    }
+    if (newPassword.length < 12) {
+      setError(language === 'ta'
+        ? 'கடவுச்சொல் குறைந்தது 12 எழுத்துகள் இருக்க வேண்டும்.'
+        : 'Use a password with at least 12 characters.');
       return;
     }
     setLoading(true);
@@ -661,6 +676,8 @@ export const AuthPage: React.FC = () => {
                       value={regPassword}
                       onChange={(e) => setRegPassword(e.target.value)}
                       placeholder={t.passwordPlaceholder}
+                      minLength={12}
+                      maxLength={72}
                       className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/70 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 text-sm focus:outline-hidden focus:border-amber-500 transition-colors"
                     />
                     <button
@@ -683,6 +700,8 @@ export const AuthPage: React.FC = () => {
                       value={regConfirm}
                       onChange={(e) => setRegConfirm(e.target.value)}
                       placeholder={t.confirmPasswordPlaceholder}
+                      minLength={12}
+                      maxLength={72}
                       className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/70 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 text-sm focus:outline-hidden focus:border-amber-500 transition-colors"
                     />
                     <button
@@ -767,15 +786,12 @@ export const AuthPage: React.FC = () => {
                   </form>
                 )}
 
-                {/* STEP 2: Display first 6 digits & ask for last 4 digits */}
+                {/* STEP 2: Confirm phone ownership without exposing stored digits */}
                 {forgotStep === 2 && (
                   <form onSubmit={handleVerifyPhone} className="space-y-4">
                     <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs">
                       <div className="text-zinc-600 dark:text-zinc-400 font-medium">
-                        {t.phoneFirst6Msg}
-                      </div>
-                      <div className="text-base font-bold text-amber-600 dark:text-amber-400 font-mono tracking-widest mt-0.5">
-                        {phoneFirst6}****
+                        {t.phoneRecoveryPrompt}
                       </div>
                     </div>
 
@@ -849,6 +865,8 @@ export const AuthPage: React.FC = () => {
                           value={newPassword}
                           onChange={(e) => setNewPassword(e.target.value)}
                           placeholder={t.newPasswordPlaceholder}
+                          minLength={12}
+                          maxLength={72}
                           className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/70 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 text-sm focus:outline-hidden focus:border-amber-500 transition-colors"
                         />
                         <button
@@ -871,6 +889,8 @@ export const AuthPage: React.FC = () => {
                           value={confirmNewPassword}
                           onChange={(e) => setConfirmNewPassword(e.target.value)}
                           placeholder={t.confirmNewPasswordPlaceholder}
+                          minLength={12}
+                          maxLength={72}
                           className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/70 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 text-sm focus:outline-hidden focus:border-amber-500 transition-colors"
                         />
                         <button

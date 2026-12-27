@@ -26,29 +26,40 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { signOut, isSignedIn: isClerkSignedIn } = useClerkAuth();
   const [user, setUser] = useState<AuthUser | null>(() => {
-    const saved = localStorage.getItem('vitasyn_user');
-    return saved ? JSON.parse(saved) : null;
+    const saved = sessionStorage.getItem('vitasyn_user');
+    if (!saved) return null;
+    try {
+      return JSON.parse(saved) as AuthUser;
+    } catch {
+      sessionStorage.removeItem('vitasyn_user');
+      return null;
+    }
   });
   const [token, setToken] = useState<string | null>(() => {
-    return localStorage.getItem('vitasyn_token');
+    return sessionStorage.getItem('vitasyn_token');
   });
   const [hasAcceptedAgeNotice, setHasAcceptedAgeNotice] = useState(
     () => sessionStorage.getItem('vitasyn_age_notice_accepted') === 'true'
   );
 
   useEffect(() => {
+    localStorage.removeItem('vitasyn_user');
+    localStorage.removeItem('vitasyn_token');
+  }, []);
+
+  useEffect(() => {
     if (user) {
-      localStorage.setItem('vitasyn_user', JSON.stringify(user));
+      sessionStorage.setItem('vitasyn_user', JSON.stringify(user));
     } else {
-      localStorage.removeItem('vitasyn_user');
+      sessionStorage.removeItem('vitasyn_user');
     }
   }, [user]);
 
   useEffect(() => {
     if (token) {
-      localStorage.setItem('vitasyn_token', token);
+      sessionStorage.setItem('vitasyn_token', token);
     } else {
-      localStorage.removeItem('vitasyn_token');
+      sessionStorage.removeItem('vitasyn_token');
     }
   }, [token]);
 

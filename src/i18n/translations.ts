@@ -71,7 +71,7 @@ export interface Translations {
 
   // Forgot password multi-step
   forgotStep1Title: string;
-  phoneFirst6Msg: string;
+  phoneRecoveryPrompt: string;
   phoneLast4Label: string;
   phoneLast4Placeholder: string;
   verifyPhoneBtn: string;
@@ -360,7 +360,7 @@ export const translations: Record<Language, Translations> = {
 
     // Forgot password flow
     forgotStep1Title: 'Step 1: Enter your registered email address',
-    phoneFirst6Msg: 'Your registered mobile number begins with:',
+    phoneRecoveryPrompt: 'Confirm the last 4 digits of your registered phone number.',
     phoneLast4Label: 'Enter the last 4 digits of your registered mobile number:',
     phoneLast4Placeholder: 'e.g. 3210',
     verifyPhoneBtn: 'Verify Mobile & Send 6-Digit OTP',
@@ -671,7 +671,7 @@ export const translations: Record<Language, Translations> = {
 
     // Forgot password flow - Tamil
     forgotStep1Title: 'படி 1: உங்கள் பதிவுசெய்த மின்னஞ்சலை உள்ளிடவும்',
-    phoneFirst6Msg: 'உங்கள் பதிவுசெய்த மொபைல் எண் ஆரம்பம்:',
+    phoneRecoveryPrompt: 'உங்கள் பதிவுசெய்த மொபைல் எண்ணின் கடைசி 4 இலக்கங்களை உறுதிப்படுத்தவும்.',
     phoneLast4Label: 'உங்கள் மொபைல் எண்ணின் கடைசி 4 இலக்கங்களை உள்ளிடவும்:',
     phoneLast4Placeholder: 'எ.கா. 3210',
     verifyPhoneBtn: 'மொபைலை சரிபார்த்து 6-இலக்க OTP அனுப்பவும்',

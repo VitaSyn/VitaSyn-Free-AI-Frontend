@@ -109,6 +109,7 @@ export const HairAssessment: React.FC = () => {
     description: string;
     hairStage: number | null;
     hairStageLabel: string | null;
+    verificationToken?: string;
   } | null>(null);
 
   // Questionnaire states
@@ -142,6 +143,7 @@ export const HairAssessment: React.FC = () => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
       setSelectedImage(file);
+      setVerificationData(null);
       const reader = new FileReader();
       reader.onload = () => {
         setImagePreview(reader.result as string);
@@ -175,6 +177,7 @@ export const HairAssessment: React.FC = () => {
 
       const res = await fetch(`${apiUrl}/api/hair/verify`, {
         method: 'POST',
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
         body: formData,
       });
 
@@ -267,6 +270,7 @@ export const HairAssessment: React.FC = () => {
         hairStage: verificationData?.hairStage,
         hairStageDescription: verificationData?.description || '',
         isHairDetected: verificationData?.isHair === true,
+        verificationToken: verificationData?.verificationToken,
         language,
       };
 
