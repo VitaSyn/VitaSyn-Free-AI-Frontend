@@ -218,27 +218,27 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
         <div>
-          <h1 className="text-lg sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 flex items-center gap-2">
-            <History className="w-5 h-5 text-amber-500 shrink-0" />
+          <h1 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
+            <History className="w-5 h-5 text-blue-700 shrink-0" />
             <span>{t.historyTitle}</span>
           </h1>
-          <p className="text-[11px] text-zinc-700 dark:text-zinc-300 mt-0.5">
+          <p className="text-[11px] text-slate-700 mt-0.5">
             {t.historyDbSubtitle}
           </p>
         </div>
 
         <div className="w-full md:w-auto flex items-center gap-2">
           {/* Filter Pills */}
-          <div className="flex-1 min-w-0 md:flex-none flex items-center p-1 bg-zinc-100 dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 text-xs">
+          <div className="flex-1 min-w-0 md:flex-none flex items-center p-1 bg-slate-50 rounded-xl border border-slate-200 text-xs">
             {(['all', 'hair', 'eye'] as const).map((f) => (
               <button
                 key={f}
                 onClick={() => setFilter(f)}
                 className={`min-h-[38px] flex-1 md:flex-none px-2.5 sm:px-3 py-1 rounded-lg font-semibold capitalize text-center whitespace-nowrap transition-all cursor-pointer touch-manipulation ${
-                  filter === f
-                    ? 'bg-amber-400/20 text-amber-700 dark:text-amber-300 shadow-xs'
-                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
-                }`}
+ filter === f
+ ? 'bg-blue-400/20 text-blue-700 shadow-xs'
+ : 'text-slate-700 hover:text-slate-900 '
+ }`}
               >
                 {f === 'all' ? t.allFilter : f === 'hair' ? t.navHair : t.navEye}
               </button>
@@ -247,7 +247,7 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
 
           <button
             onClick={fetchRecords}
-            className="min-h-[34px] min-w-[34px] flex items-center justify-center p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 cursor-pointer touch-manipulation"
+            className="min-h-[34px] min-w-[34px] flex items-center justify-center p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 cursor-pointer touch-manipulation"
             title="Refresh"
             aria-label="Refresh records"
           >
@@ -258,19 +258,19 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
 
       <div className="w-full">
         {loading ? (
-          <div className="min-h-[220px] flex flex-col items-center justify-center text-zinc-500">
-            <Loader2 className="w-8 h-8 animate-spin mb-2 text-amber-500" />
+          <div className="min-h-[220px] flex flex-col items-center justify-center text-slate-600">
+            <Loader2 className="w-8 h-8 animate-spin mb-2 text-blue-700" />
             <p className="text-xs">
               {language === 'ta' ? 'பதிவுகள் ஏற்றப்படுகின்றன...' : 'Loading assessment records...'}
             </p>
           </div>
         ) : filteredRecords.length === 0 ? (
-          <div className="min-h-[220px] flex items-center justify-center p-6 text-center bg-white dark:bg-[#121812] border border-zinc-200 dark:border-[#273526] rounded-2xl">
+          <div className="min-h-[220px] flex items-center justify-center p-6 text-center bg-white border border-slate-200 rounded-2xl">
             <div>
-              <div className="w-12 h-12 rounded-full bg-amber-500/10 text-amber-500 flex items-center justify-center mx-auto mb-3">
+              <div className="w-12 h-12 rounded-full bg-blue-500/10 text-blue-700 flex items-center justify-center mx-auto mb-3">
                 <History className="w-6 h-6" />
               </div>
-              <p className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">{t.noHistory}</p>
+              <p className="text-sm font-semibold text-slate-800 ">{t.noHistory}</p>
             </div>
           </div>
         ) : (
@@ -289,16 +289,16 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
                   setSelectedRecord(item);
                   setPdfError('');
                 }}
-                className="p-3.5 sm:p-4 rounded-xl bg-white dark:bg-[#121812] border border-zinc-200 dark:border-zinc-800 hover:border-amber-400/50 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between touch-manipulation active:scale-[0.99]"
+                className="p-3.5 sm:p-4 rounded-xl bg-white border border-slate-200 hover:border-blue-400/50 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between touch-manipulation active:scale-[0.99]"
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <span
                       className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md flex items-center gap-1 ${
-                        item.type === 'hair'
-                          ? 'bg-amber-400/20 text-amber-700 dark:text-amber-300'
-                          : 'bg-lime-500/20 text-lime-700 dark:text-lime-300'
-                      }`}
+ item.type === 'hair'
+ ? 'bg-blue-400/20 text-blue-700 '
+ : 'bg-blue-500/20 text-blue-700 '
+ }`}
                     >
                       {item.type === 'hair' ? (
                         <>
@@ -313,34 +313,34 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
                       )}
                     </span>
 
-                    <span className="text-[11px] text-zinc-600 dark:text-zinc-400 flex items-center gap-1">
+                    <span className="text-[11px] text-slate-700 flex items-center gap-1">
                       <Calendar className="w-3 h-3" />
                       {new Date(item.createdAt).toLocaleDateString()}
                     </span>
                   </div>
 
-                  <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100 line-clamp-1">
+                  <h3 className="text-sm font-bold text-slate-900 line-clamp-1">
                     {displayTitle}
                   </h3>
-                  <p className="text-xs text-zinc-700 dark:text-zinc-300 mt-1 line-clamp-2">
+                  <p className="text-xs text-slate-700 mt-1 line-clamp-2">
                     {displayOverview}
                   </p>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between">
-                  <div className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                  <div className="text-xs font-bold text-slate-700 ">
                     {t.scoreLabel}:{' '}
                     <span
                       className={
                         item.type === 'hair'
-                          ? 'text-amber-600 dark:text-amber-400'
-                          : 'text-lime-600 dark:text-lime-400'
+                          ? 'text-blue-700 '
+                          : 'text-blue-700 '
                       }
                     >
                       {item.scores.overallScore}/100
                     </span>
                   </div>
-                  <div className="text-xs text-amber-600 dark:text-amber-400 font-semibold flex items-center gap-0.5">
+                  <div className="text-xs text-blue-700 font-semibold flex items-center gap-0.5">
                     <span>{t.viewLabel}</span>
                     <ArrowRight className="w-3 h-3" />
                   </div>
@@ -358,11 +358,11 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
           <div
             ref={reportPdfRef}
             data-pdf-report
-            className={`bg-white dark:bg-[#121812] border rounded-2xl w-full max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100dvh-2rem)] overflow-y-auto p-3 sm:p-5 md:p-6 shadow-2xl space-y-4 ${
-              selectedRecord.type === 'eye'
-                ? 'max-w-4xl border-lime-500/40 dark:border-amber-400/30'
-                : 'max-w-2xl border-zinc-200 dark:border-zinc-800'
-            }`}
+            className={`bg-white border rounded-2xl w-full max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100dvh-2rem)] overflow-y-auto p-3 sm:p-5 md:p-6 shadow-2xl space-y-4 ${
+ selectedRecord.type === 'eye'
+ ? 'max-w-4xl border-blue-500/40 '
+ : 'max-w-2xl border-slate-200 '
+ }`}
           >
             {selectedRecord.type === 'eye' && selectedModalReport && (
               <>
@@ -371,15 +371,15 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
                   t={t}
                   isTamil={language === 'ta'}
                 />
-                {pdfError && <p role="alert" className="text-sm text-red-700">{pdfError}</p>}
+                {pdfError && <p role="alert" className="text-sm text-blue-700">{pdfError}</p>}
                 <div
                   data-pdf-ignore
-                  className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-zinc-200 dark:border-zinc-800"
+                  className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-200 "
                 >
                   <button
                     onClick={saveSelectedReportPdf}
                     disabled={isSavingPdf}
-                    className="w-full sm:w-auto min-h-[44px] flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-lime-600 to-amber-500 hover:from-lime-500 hover:to-amber-400 text-zinc-950 font-bold text-xs shadow-md shadow-lime-500/20 transition-all cursor-pointer touch-manipulation active:scale-[0.98] disabled:opacity-60"
+                    className="w-full sm:w-auto min-h-[44px] flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition-all cursor-pointer touch-manipulation active:scale-[0.98] disabled:opacity-60"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>{isSavingPdf ? t.savingPdf : t.savePdf}</span>
@@ -387,7 +387,7 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
                   <button
                     onClick={() => setSelectedRecord(null)}
                     data-pdf-ignore
-                    className="w-full sm:w-auto min-h-[44px] flex items-center justify-center px-5 py-2.5 rounded-xl bg-zinc-200 dark:bg-zinc-800 font-bold text-xs text-zinc-800 dark:text-zinc-200 hover:bg-zinc-300 dark:hover:bg-zinc-700 cursor-pointer touch-manipulation active:scale-[0.98]"
+                    className="w-full sm:w-auto min-h-[44px] flex items-center justify-center px-5 py-2.5 rounded-xl bg-slate-100 font-bold text-xs text-slate-800 hover:bg-slate-200 cursor-pointer touch-manipulation active:scale-[0.98]"
                   >
                     {t.close}
                   </button>
@@ -397,19 +397,19 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
             {selectedRecord.type !== 'eye' && (
               <>
             {/* Header */}
-            <div className="flex items-start justify-between gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-3">
+            <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
               <div className="min-w-0">
-                <span className="text-xs uppercase font-bold text-amber-600 dark:text-amber-400">
+                <span className="text-xs uppercase font-bold text-blue-700 ">
                   {selectedRecord.scores.uniqueResultCode || selectedRecord.type.toUpperCase()}
                 </span>
-                <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 break-words">
+                <h2 className="text-base sm:text-lg font-bold text-slate-900 break-words">
                   {selectedModalReport?.title || selectedRecord.generatedReport?.title}
                 </h2>
               </div>
               <button
                 onClick={() => setSelectedRecord(null)}
                 data-pdf-ignore
-                className="text-zinc-600 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 text-sm font-bold p-2 min-h-[40px] min-w-[40px] flex items-center justify-center cursor-pointer rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 touch-manipulation"
+                className="text-slate-700 hover:text-slate-800 text-sm font-bold p-2 min-h-[40px] min-w-[40px] flex items-center justify-center cursor-pointer rounded-xl hover:bg-slate-50 touch-manipulation"
                 aria-label="Close modal"
               >
                 ✕
@@ -417,18 +417,18 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
             </div>
 
             {/* Score & Status banner */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3.5 rounded-xl bg-slate-50 border border-slate-200 ">
               <div>
-                <span className="text-xs text-zinc-500 uppercase font-semibold">{t.overallScore}:</span>
-                <div className="text-2xl font-black text-amber-600 dark:text-amber-400">
+                <span className="text-xs text-slate-600 uppercase font-semibold">{t.overallScore}:</span>
+                <div className="text-2xl font-black text-blue-700 ">
                   {selectedRecord.scores.overallScore}/100
                 </div>
               </div>
               <div className="text-left sm:text-right min-w-0">
-                <span className="text-xs text-zinc-500 uppercase font-semibold">
+                <span className="text-xs text-slate-600 uppercase font-semibold">
                   {selectedRecord.type === 'hair' ? t.conditionBadge : t.eyeColorRating}:
                 </span>
-                <div className="text-sm font-bold text-zinc-900 dark:text-zinc-100 break-words">
+                <div className="text-sm font-bold text-slate-900 break-words">
                   {selectedModalReport?.condition || selectedModalReport?.colorStatus || selectedRecord.scores.status}
                 </div>
               </div>
@@ -436,12 +436,12 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
 
             {/* Clinical Overview */}
             {selectedModalReport?.overview && (
-              <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800">
-                <div className="font-bold text-xs uppercase text-zinc-900 dark:text-zinc-100 mb-1 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 ">
+                <div className="font-bold text-xs uppercase text-slate-900 mb-1 flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-blue-700" />
                   <span>{selectedRecord.type === 'hair' ? t.hairClinicalConsult : t.eyeClinicalConsult}</span>
                 </div>
-                <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed whitespace-pre-line">
+                <p className="text-xs text-slate-700 leading-relaxed whitespace-pre-line">
                   {selectedModalReport.overview}
                 </p>
               </div>
@@ -450,17 +450,17 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
             {/* Clinical Findings */}
             {selectedModalReport?.clinicalFindings && selectedModalReport.clinicalFindings.length > 0 && (
               <div>
-                <div className="font-bold text-xs uppercase text-zinc-900 dark:text-zinc-100 mb-2 flex items-center gap-1.5">
-                  <FileText className="w-3.5 h-3.5 text-lime-500" />
+                <div className="font-bold text-xs uppercase text-slate-900 mb-2 flex items-center gap-1.5">
+                  <FileText className="w-3.5 h-3.5 text-blue-700" />
                   <span>{t.keyFindings}:</span>
                 </div>
                 <ul className="space-y-1.5">
                   {selectedModalReport.clinicalFindings.map((f: string, i: number) => (
                     <li
                       key={i}
-                      className="text-xs text-zinc-700 dark:text-zinc-300 flex items-start gap-2 bg-zinc-50 dark:bg-zinc-900/40 p-2 rounded-lg border border-zinc-200/60 dark:border-zinc-800/60"
+                      className="text-xs text-slate-700 flex items-start gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200/60 "
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5 shrink-0" />
                       <span>{f}</span>
                     </li>
                   ))}
@@ -473,15 +473,15 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
               (selectedModalReport?.donts && selectedModalReport.donts.length > 0)) && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
                 {selectedModalReport.dos && selectedModalReport.dos.length > 0 && (
-                  <div className="p-3.5 rounded-xl bg-lime-500/5 border border-lime-500/20">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-lime-700 dark:text-lime-400 mb-2 uppercase">
+                  <div className="p-3.5 rounded-xl bg-blue-500/5 border border-blue-500/20">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-blue-700 mb-2 uppercase">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>{t.recommendedDos}</span>
                     </div>
                     <ul className="space-y-1.5">
                       {selectedModalReport.dos.map((item: string, idx: number) => (
-                        <li key={idx} className="text-xs text-zinc-700 dark:text-zinc-300 flex items-start gap-2">
-                          <span className="text-lime-500 font-bold">✓</span>
+                        <li key={idx} className="text-xs text-slate-700 flex items-start gap-2">
+                          <span className="text-blue-700 font-bold">✓</span>
                           <span>{item}</span>
                         </li>
                       ))}
@@ -490,15 +490,15 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
                 )}
 
                 {selectedModalReport?.donts && selectedModalReport.donts.length > 0 && (
-                  <div className="p-3.5 rounded-xl bg-amber-500/5 border border-amber-500/20">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-400 mb-2 uppercase">
+                  <div className="p-3.5 rounded-xl bg-blue-500/5 border border-blue-500/20">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-blue-700 mb-2 uppercase">
                       <AlertTriangle className="w-3.5 h-3.5" />
                       <span>{t.thingsToAvoid}</span>
                     </div>
                     <ul className="space-y-1.5">
                       {selectedModalReport.donts.map((item: string, idx: number) => (
-                        <li key={idx} className="text-xs text-zinc-700 dark:text-zinc-300 flex items-start gap-2">
-                          <span className="text-amber-500 font-bold">✕</span>
+                        <li key={idx} className="text-xs text-slate-700 flex items-start gap-2">
+                          <span className="text-blue-700 font-bold">✕</span>
                           <span>{item}</span>
                         </li>
                       ))}
@@ -510,15 +510,15 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
 
             {/* Recommendations */}
             {selectedModalReport?.recommendations && selectedModalReport.recommendations.length > 0 && (
-              <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
-                <div className="text-xs font-bold uppercase text-zinc-700 dark:text-zinc-300 mb-2 flex items-center gap-1.5">
-                  <HelpCircle className="w-3.5 h-3.5 text-amber-500" />
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 ">
+                <div className="text-xs font-bold uppercase text-slate-700 mb-2 flex items-center gap-1.5">
+                  <HelpCircle className="w-3.5 h-3.5 text-blue-700" />
                   <span>{t.expertRecommendations}</span>
                 </div>
                 <ul className="space-y-1.5">
                   {selectedModalReport.recommendations.map((rec: string, idx: number) => (
-                    <li key={idx} className="text-xs text-zinc-700 dark:text-zinc-300 flex items-start gap-2">
-                      <span className="text-amber-500 font-bold">→</span>
+                    <li key={idx} className="text-xs text-slate-700 flex items-start gap-2">
+                      <span className="text-blue-700 font-bold">→</span>
                       <span>{rec}</span>
                     </li>
                   ))}
@@ -528,10 +528,10 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
 
             {/* Lifestyle */}
             {selectedModalReport?.lifestyleGuidance && (
-              <div className="p-3 rounded-xl bg-amber-400/10 border border-amber-400/20 text-xs text-zinc-700 dark:text-zinc-300 flex items-start gap-2">
-                <Clock className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+              <div className="p-3 rounded-xl bg-blue-400/10 border border-blue-400/20 text-xs text-slate-700 flex items-start gap-2">
+                <Clock className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-bold text-zinc-900 dark:text-zinc-100">{t.lifestyleTip}: </span>
+                  <span className="font-bold text-slate-900 ">{t.lifestyleTip}: </span>
                   <span>{selectedModalReport.lifestyleGuidance}</span>
                 </div>
               </div>
@@ -539,18 +539,18 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
 
             {/* Disclaimer */}
             {selectedModalReport?.disclaimer && (
-              <p className="text-[11px] text-zinc-600 dark:text-zinc-400 italic pt-2 border-t border-zinc-200 dark:border-zinc-800 text-center">
+              <p className="text-[11px] text-slate-700 italic pt-2 border-t border-slate-200 text-center">
                 {selectedModalReport.disclaimer}
               </p>
             )}
 
             {/* Modal Actions */}
-            {pdfError && <p role="alert" className="text-sm text-red-700">{pdfError}</p>}
-            <div data-pdf-ignore className="mt-4 pt-3 border-t border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+            {pdfError && <p role="alert" className="text-sm text-blue-700">{pdfError}</p>}
+            <div data-pdf-ignore className="mt-4 pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2.5">
               <button
                 onClick={saveSelectedReportPdf}
                 disabled={isSavingPdf}
-                className="w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 font-semibold text-xs text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.98] disabled:opacity-60"
+                className="w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 font-semibold text-xs text-slate-700 hover:bg-slate-50 flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation active:scale-[0.98] disabled:opacity-60"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>{isSavingPdf ? t.savingPdf : t.savePdf}</span>
@@ -559,7 +559,7 @@ export const HistoryModal: React.FC<HistoryModalProps> = () => {
               <button
                 onClick={() => setSelectedRecord(null)}
                 data-pdf-ignore
-                className="w-full sm:w-auto min-h-[44px] px-5 py-2 rounded-xl bg-zinc-200 dark:bg-zinc-800 font-bold text-xs text-zinc-800 dark:text-zinc-200 hover:bg-zinc-300 dark:hover:bg-zinc-700 cursor-pointer touch-manipulation active:scale-[0.98] flex items-center justify-center"
+                className="w-full sm:w-auto min-h-[44px] px-5 py-2 rounded-xl bg-slate-100 font-bold text-xs text-slate-800 hover:bg-slate-200 cursor-pointer touch-manipulation active:scale-[0.98] flex items-center justify-center"
               >
                 {t.close}
               </button>

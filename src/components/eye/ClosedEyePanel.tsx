@@ -15,7 +15,7 @@ export const ClosedEyePanel: React.FC<ClosedEyePanelProps> = ({ mode }) => {
   const isLeftTest = mode === 'left';
 
   return (
-    <div className="w-full min-h-[280px] flex flex-col items-center justify-center gap-4 p-4 sm:p-6 rounded-2xl bg-zinc-100/80 dark:bg-zinc-900/70 border-2 border-dashed border-amber-400/40 select-none">
+    <div className="w-full min-h-[280px] flex flex-col items-center justify-center gap-4 p-4 sm:p-6 rounded-2xl bg-slate-50/80 border-2 border-dashed border-blue-400/40 select-none">
       <div className="relative eye-glow-pulse">
         <svg
           viewBox="0 0 120 80"
@@ -30,11 +30,11 @@ export const ClosedEyePanel: React.FC<ClosedEyePanelProps> = ({ mode }) => {
             stroke="currentColor"
             strokeWidth="4"
             strokeLinecap="round"
-            className="text-zinc-400 dark:text-zinc-600"
+            className="text-slate-600 "
           />
           {/* Animated closing eyelid */}
           <g className="eyelid-shut">
-            <ellipse cx="60" cy="40" rx="40" ry="20" className="fill-amber-500/25" />
+            <ellipse cx="60" cy="40" rx="40" ry="20" className="fill-blue-500/25" />
             <line
               x1="20"
               y1="40"
@@ -43,7 +43,7 @@ export const ClosedEyePanel: React.FC<ClosedEyePanelProps> = ({ mode }) => {
               stroke="currentColor"
               strokeWidth="5"
               strokeLinecap="round"
-              className="text-amber-500"
+              className="text-blue-700"
             />
           </g>
           {/* Eyebrow */}
@@ -53,20 +53,20 @@ export const ClosedEyePanel: React.FC<ClosedEyePanelProps> = ({ mode }) => {
             stroke="currentColor"
             strokeWidth="3"
             strokeLinecap="round"
-            className="text-zinc-400/70 dark:text-zinc-600/70"
+            className="text-slate-600/70 "
           />
         </svg>
 
-        <span className="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-amber-500 text-zinc-950 flex items-center justify-center shadow-lg">
+        <span className="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-lg">
           <Hand className="w-4 h-4" />
         </span>
       </div>
 
       <div className="text-center space-y-1">
-        <p className="text-xs sm:text-sm font-bold text-amber-700 dark:text-amber-400">
+        <p className="text-xs sm:text-sm font-bold text-blue-700 ">
           {isLeftTest ? 'RIGHT EYE CLOSED' : 'LEFT EYE CLOSED'}
         </p>
-        <p className="text-[10px] sm:text-xs text-zinc-600 dark:text-zinc-400 max-w-[180px] leading-snug">
+        <p className="text-[10px] sm:text-xs text-slate-700 max-w-[180px] leading-snug">
           Cover this eye with your palm and keep it closed.
         </p>
       </div>

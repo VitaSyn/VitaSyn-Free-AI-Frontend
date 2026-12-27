@@ -184,7 +184,7 @@ export const EyeAssessment: React.FC = () => {
             particleCount: 90,
             spread: 80,
             origin: { y: 0.6 },
-            colors: ['#65a30d', '#f59e0b', '#3b82f6'],
+            colors: ['#1d4ed8', '#3b82f6', '#93c5fd'],
           });
         } catch {
           // ignore
@@ -237,20 +237,20 @@ export const EyeAssessment: React.FC = () => {
     <div className="mx-auto w-full max-w-5xl pb-4">
       {/* Compact Header Banner */}
       <div className="page-fit-band mb-2 sm:mb-3 text-center">
-        <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-lime-500/15 border border-lime-500/30 text-lime-600 dark:text-lime-300 text-[11px] font-semibold mb-1">
+        <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-700 text-[11px] font-semibold mb-1">
           <Eye className="w-3 h-3" />
           <span>{t.eyeBanner}</span>
         </div>
-        <h1 className="text-lg sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 leading-tight">
+        <h1 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 leading-tight">
           {t.eyeTitle}
         </h1>
-        <p className="text-[11px] sm:text-xs text-zinc-700 dark:text-zinc-300 leading-snug">
+        <p className="text-[11px] sm:text-xs text-slate-700 leading-snug">
           {t.eyeSubtitle}
         </p>
       </div>
 
       {errorMsg && (
-        <div className="page-fit-band mb-2 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-xs flex items-center gap-2">
+        <div className="page-fit-band mb-2 p-3 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-700 text-xs flex items-center gap-2">
           <AlertTriangle className="w-4 h-4 shrink-0" />
           <span>{errorMsg}</span>
         </div>
@@ -318,19 +318,19 @@ export const EyeAssessment: React.FC = () => {
             <div
               ref={reportPdfRef}
               data-pdf-report
-              className="bg-white dark:bg-[#121812] border border-lime-500/40 dark:border-amber-400/30 rounded-2xl p-4 sm:p-6 shadow-lg relative overflow-hidden"
+              className="bg-white border border-blue-500/40 rounded-2xl p-4 sm:p-6 shadow-lg relative overflow-hidden"
             >
               <EyeReportContent report={displayReport} t={t} isTamil={isTamil} />
 
             {/* Actions */}
               <div
                 data-pdf-ignore
-                className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-zinc-200 dark:border-zinc-800"
+                className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-200 "
               >
                 <button
                   type="button"
                   onClick={resetEyeTest}
-                  className="w-full sm:w-auto min-h-[44px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer touch-manipulation active:scale-[0.98]"
+                  className="w-full sm:w-auto min-h-[44px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer touch-manipulation active:scale-[0.98]"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>{t.retakeTest}</span>
@@ -340,7 +340,7 @@ export const EyeAssessment: React.FC = () => {
                   type="button"
                   onClick={saveEyeReportPdf}
                   disabled={isSavingPdf}
-                  className="w-full sm:w-auto min-h-[44px] flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-lime-600 to-amber-500 hover:from-lime-500 hover:to-amber-400 text-zinc-950 font-bold text-xs shadow-md shadow-lime-500/20 transition-all cursor-pointer touch-manipulation active:scale-[0.98]"
+                  className="w-full sm:w-auto min-h-[44px] flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition-all cursor-pointer touch-manipulation active:scale-[0.98]"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>{isSavingPdf ? t.savingPdf : t.savePdf}</span>

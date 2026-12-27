@@ -12,24 +12,22 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ showCompanyLink = true, si
 
   return (
     <div className="flex items-center gap-2.5">
-      <div className="relative group">
-        <div className="absolute -inset-0.5 bg-gradient-to-r from-amber-400 to-lime-600 rounded-xl blur opacity-30 group-hover:opacity-60 transition duration-300"></div>
-        <div className="relative p-1 bg-white dark:bg-zinc-900 border border-amber-400/30 dark:border-lime-500/20 rounded-xl shadow-xs overflow-hidden flex items-center justify-center">
+      <div className="relative">
+        <div className="relative p-1 bg-white border border-blue-100 rounded-xl shadow-xs overflow-hidden flex items-center justify-center">
           <img
             src="/logo.png"
             alt="VitaSyn Logo"
-            className={`${imgSize} object-contain rounded-lg transition-transform duration-300 group-hover:scale-105`}
+            className={`brand-mark ${imgSize} object-contain rounded-lg`}
           />
         </div>
       </div>
 
       <div className="flex flex-col">
         <div className="flex items-center gap-1.5 leading-none">
-          {/* Exact styling from attached reference image: "Vita" in primary font, "Syn" in purple */}
-          <span className={`font-bold tracking-tight text-zinc-900 dark:text-zinc-50 ${textClass}`}>
-            Vita<span className="text-[#9333ea] dark:text-[#a855f7]">Syn</span>
+          <span className={`font-bold tracking-tight text-slate-900 ${textClass}`}>
+            Vita<span className="text-blue-600">Syn</span>
           </span>
-          <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-md bg-amber-400/20 text-amber-600 dark:text-amber-300 border border-amber-400/40">
+          <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-100">
             Free AI
           </span>
         </div>
@@ -39,7 +37,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ showCompanyLink = true, si
             href="https://vitasyn.in/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1 text-[11px] text-zinc-700 dark:text-zinc-300 hover:text-amber-600 dark:hover:text-amber-400 transition-colors mt-0.5"
+            className="flex items-center gap-1 text-[11px] text-slate-700 hover:text-blue-700 transition-colors mt-0.5"
             title="VitaSyn Pvt Ltd"
           >
             <span>VitaSyn Pvt Ltd</span>

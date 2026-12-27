@@ -1,37 +1,25 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @layer base {
   :root {
-    --primary-yellow: #f59e0b;
-    --primary-yellow-hover: #d97706;
-    --primary-yellow-light: #fef3c7;
-    --secondary-olive: #4d7c0f;
-    --secondary-olive-light: #ecfccb;
-    --accent-purple: #9333ea;
-    --bg-page: #f8fafc;
+    color-scheme: light;
+    --brand-blue: #3478f6;
+    --brand-blue-hover: #2463d8;
+    --brand-blue-soft: #edf5ff;
+    --brand-blue-border: #d6e6ff;
+    --bg-page: #f6f9fd;
     --bg-card: #ffffff;
-    --text-main: #0f172a;
-    --text-muted: #64748b;
-    --border-color: #e2e8f0;
+    --text-main: #14243a;
+    --text-muted: #65758b;
+    --border-color: #e4ebf4;
   }
 
-  .dark {
-    --primary-yellow: #fbbf24;
-    --primary-yellow-hover: #f59e0b;
-    --primary-yellow-light: rgba(251, 191, 36, 0.15);
-    --secondary-olive: #65a30d;
-    --secondary-olive-light: rgba(101, 163, 13, 0.2);
-    --accent-purple: #a855f7;
-    --bg-page: #0b0f0b;
-    --bg-card: #121812;
-    --text-main: #f8fafc;
-    --text-muted: #94a3b8;
-    --border-color: #273526;
+  html {
+    background: var(--bg-page);
   }
 
   body {
+    min-width: 320px;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     background-color: var(--bg-page);
     color: var(--text-main);
@@ -39,7 +27,16 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Prevent auto-zoom on inputs in iOS Safari */
+  ::selection {
+    color: #17335f;
+    background: #dceaff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-blue);
+    outline-offset: 2px;
+  }
+
   @media screen and (max-width: 767px) {
     input, select, textarea {
       font-size: 16px !important;
@@ -47,52 +44,36 @@
   }
 }
 
-/* Keep grouped page sections from shrinking inside flex layouts */
 .page-fit-band {
   flex: 0 0 auto;
 }
 
-/* Touch manipulation optimization */
+.brand-mark {
+  filter: grayscale(1) sepia(0.45) saturate(1.5) hue-rotate(170deg);
+}
+
 .touch-manipulation {
   touch-action: manipulation;
 }
 
-/* ChatGPT-like scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: rgba(101, 163, 13, 0.25);
+  background: #cfdded;
   border-radius: 9999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(245, 158, 11, 0.4);
+  background: #a9c7ef;
 }
 
-/* Subtle glow animations */
-@keyframes pulse-subtle {
-  0%, 100% {
-    opacity: 0.8;
-  }
-  50% {
-    opacity: 1;
-    box-shadow: 0 0 20px rgba(245, 158, 11, 0.35);
-  }
-}
-
-.glow-yellow {
-  box-shadow: 0 0 25px -4px rgba(245, 158, 11, 0.3);
-}
-
-.glow-olive {
-  box-shadow: 0 0 25px -4px rgba(101, 163, 13, 0.3);
-}
-
-/* Modal entrance animations */
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -121,7 +102,6 @@
   animation: slideInLeft 0.25s ease-out both;
 }
 
-/* Closed-eye blink / cover animation for single-eye reading test */
 @keyframes eyelidClose {
   0%, 100% { transform: scaleY(0.06); }
   45%, 55% { transform: scaleY(1); }
@@ -141,34 +121,25 @@
   animation: eyePulse 2.4s ease-in-out infinite;
 }
 
-/* Timer ring urgency pulse */
 @keyframes urgentPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
-  50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 120, 246, 0.25); }
+  50% { box-shadow: 0 0 0 10px rgba(52, 120, 246, 0); }
 }
 
 .timer-urgent {
   animation: urgentPulse 1s ease-out infinite;
 }
 
-/* Dual-tone gradient cards */
-.dual-tone-card {
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.04) 0%, rgba(77, 124, 15, 0.05) 100%);
-}
-
-.dark .dual-tone-card {
-  background: linear-gradient(135deg, rgba(251, 191, 36, 0.06) 0%, rgba(101, 163, 13, 0.08) 100%);
-}
-
-/* Print Optimization */
 @media print {
   aside, header, button, .no-print {
     display: none !important;
   }
+
   main {
     padding: 0 !important;
     overflow: visible !important;
   }
+
   body {
     background: white !important;
     color: black !important;

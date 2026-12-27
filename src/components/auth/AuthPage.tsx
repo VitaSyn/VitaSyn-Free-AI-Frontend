@@ -37,7 +37,7 @@ function isValidLoginEmail(value: string) {
 }
 
 export const AuthPage: React.FC = () => {
-  const { t, apiUrl, theme, toggleTheme, language, toggleLanguage } = useThemeLanguage();
+  const { t, apiUrl, language, toggleLanguage } = useThemeLanguage();
   const { login } = useAuth();
   const { getToken } = useClerkAuth();
   const { isLoaded: isSignInLoaded, signIn } = useSignIn();
@@ -418,53 +418,47 @@ export const AuthPage: React.FC = () => {
   };
 
   return (
-    <div className="h-[100dvh] flex flex-col overflow-hidden bg-[#fafafa] dark:bg-[#0b0f0b] text-zinc-900 dark:text-zinc-100 transition-colors duration-200">
+    <div className="h-[100dvh] flex flex-col overflow-hidden bg-slate-50 text-slate-900">
       {/* Top Bar */}
-      <div className="page-fit-band flex items-center justify-between px-4 sm:px-6 py-2.5 border-b border-zinc-200 dark:border-[#1e2a1e]">
+      <div className="page-fit-band flex items-center justify-between px-4 sm:px-6 py-2.5 border-b border-slate-200 bg-white">
         <BrandLogo size="md" />
-        <div className="flex items-center gap-2">
+        <div>
           <button
             onClick={toggleLanguage}
-            className="text-xs font-bold px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-amber-400/50 transition-colors"
+            className="text-xs font-semibold px-3 py-2 rounded-lg border border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50 transition-colors"
           >
             {language === 'en' ? 'தமிழ்' : 'EN'}
-          </button>
-          <button
-            onClick={toggleTheme}
-            className="p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-amber-400/50 transition-colors text-xs"
-          >
-            {theme === 'dark' ? '☀' : '🌙'}
           </button>
         </div>
       </div>
 
       {/* Main Container — the form scrolls internally so the top bar stays put */}
       <div className="flex-1 min-h-0 flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
-        <div className={`w-full ${mode === 'login' ? 'max-w-xs' : 'max-w-md'} my-auto`}>
+        <div className={`w-full ${mode === 'login' ? 'max-w-sm' : 'max-w-md'} my-auto`}>
           {/* Header Title */}
           <div className="text-center mb-4">
-            <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-600 dark:text-amber-300 text-[11px] font-semibold mb-2">
+            <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-blue-400/15 border border-blue-400/30 text-blue-700 text-[11px] font-semibold mb-2">
               <Sparkles className="w-3.5 h-3.5" />
               <span>{t.freeAiTag}</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50 leading-tight">
+            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 leading-tight">
               {mode === 'login' ? t.loginTitle : mode === 'register' ? t.registerTitle : t.forgotTitle}
             </h1>
-            <p className="text-[11px] text-zinc-600 dark:text-zinc-400 mt-1">
+            <p className="text-[11px] text-slate-700 mt-1">
               {mode === 'login' ? t.loginSubtitle : mode === 'register' ? t.registerSubtitle : t.forgotSubtitle}
             </p>
           </div>
 
           {/* Form Card */}
-          <div className="bg-white dark:bg-[#121812] border border-zinc-200 dark:border-[#273526] rounded-2xl p-4 sm:p-5 shadow-sm">
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
             {/* Status alerts */}
             {error && (
-              <div className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs font-medium">
+              <div className="mb-4 p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-700 text-xs font-medium">
                 {error}
               </div>
             )}
             {success && (
-              <div className="mb-4 p-3 rounded-xl bg-lime-500/10 border border-lime-500/20 text-lime-700 dark:text-lime-400 text-xs font-medium flex items-center gap-2">
+              <div className="mb-4 p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-700 text-xs font-medium flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>{success}</span>
               </div>
@@ -475,7 +469,7 @@ export const AuthPage: React.FC = () => {
               <div className="space-y-4">
                 <form onSubmit={handleLogin} className="space-y-3">
                   <div>
-                    <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                       {t.phoneNumberLabel}
                     </label>
                     <input
@@ -489,13 +483,13 @@ export const AuthPage: React.FC = () => {
                         setSuccess('');
                       }}
                       placeholder={t.phoneNumberPlaceholder}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/70 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 text-sm focus:outline-hidden focus:border-amber-500 transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 placeholder-slate-400 text-sm focus:outline-hidden focus:border-blue-500 transition-colors"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={loading || !loginInput.trim() || (otpSent && resendSeconds > 0)}
-                    className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-lime-600 hover:from-amber-400 hover:to-lime-500 text-zinc-950 font-bold text-sm shadow-md shadow-amber-500/20 transition-all flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+                    className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
                   >
                     {loading ? <span className="animate-spin">⏳</span> : <Smartphone className="w-4 h-4" />}
                     <span>{otpSent && resendSeconds > 0 ? `${t.resendIn} ${resendSeconds}s` : otpSent ? t.resendOtp : t.sendOtp}</span>
@@ -503,9 +497,9 @@ export const AuthPage: React.FC = () => {
                 </form>
 
                 {otpSent && (
-                  <form onSubmit={handleOtpVerify} className="space-y-3 border-t border-zinc-200 dark:border-zinc-800 pt-4">
+                  <form onSubmit={handleOtpVerify} className="space-y-3 border-t border-slate-200 pt-4">
                     <div>
-                      <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5" htmlFor="login-otp">
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5" htmlFor="login-otp">
                         {t.enterOtpLabel}
                       </label>
                       <input
@@ -517,23 +511,23 @@ export const AuthPage: React.FC = () => {
                         onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
                         placeholder={t.otpPlaceholder}
                         maxLength={6}
-                        className="w-full px-3.5 py-2.5 text-center text-lg font-bold font-mono tracking-widest rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/70 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-hidden focus:border-amber-500 transition-colors"
+                        className="w-full px-3.5 py-2.5 text-center text-lg font-bold font-mono tracking-widest rounded-xl border border-slate-200 bg-slate-50 text-slate-900 placeholder-slate-400 focus:outline-hidden focus:border-blue-500 transition-colors"
                       />
                     </div>
                     <button
                       type="submit"
                       disabled={loading || otp.length !== 6}
-                      className="w-full py-3 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 font-bold text-sm transition-colors disabled:opacity-50"
+                      className="w-full py-3 rounded-xl bg-blue-600 text-white font-bold text-sm transition-colors disabled:opacity-50"
                     >
                       {loading ? '...' : <><LogIn className="inline w-4 h-4 mr-2" />{t.verifyOtp}</>}
                     </button>
                   </form>
                 )}
 
-                <div className="flex items-center gap-3 text-[10px] font-semibold text-zinc-400">
-                  <span className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
+                <div className="flex items-center gap-3 text-[10px] font-semibold text-slate-600">
+                  <span className="h-px flex-1 bg-slate-100 " />
                   <span>{t.or}</span>
-                  <span className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
+                  <span className="h-px flex-1 bg-slate-100 " />
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
@@ -543,7 +537,7 @@ export const AuthPage: React.FC = () => {
                       onClick={() => void handleSocialSignIn('oauth_google')}
                       disabled={loading}
                       aria-label={t.signInWithGoogle}
-                      className="flex min-w-0 w-full items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white px-3 py-3 text-sm font-semibold text-zinc-800 transition-colors hover:bg-zinc-50 disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
+                      className="flex min-w-0 w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 disabled:opacity-60 "
                     >
                       <span aria-hidden="true" className="shrink-0 font-bold">G</span>
                       <span>Google</span>
@@ -554,7 +548,7 @@ export const AuthPage: React.FC = () => {
                       disabled
                       title={t.googleSignInUnavailable}
                       aria-label={t.googleSignInUnavailable}
-                      className="flex min-w-0 w-full items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white px-3 py-3 text-sm font-semibold text-zinc-500 opacity-60 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-500"
+                      className="flex min-w-0 w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-semibold text-slate-600 opacity-60 "
                     >
                       <span aria-hidden="true" className="shrink-0 font-bold">G</span>
                       <span>Google</span>
@@ -566,7 +560,7 @@ export const AuthPage: React.FC = () => {
                       onClick={() => void handleSocialSignIn('oauth_apple')}
                       disabled={loading}
                       aria-label={t.signInWithApple}
-                      className="flex min-w-0 w-full items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white px-3 py-3 text-sm font-semibold text-zinc-800 transition-colors hover:bg-zinc-50 disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
+                      className="flex min-w-0 w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 disabled:opacity-60 "
                     >
                       <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d={siApple.path} />
@@ -579,7 +573,7 @@ export const AuthPage: React.FC = () => {
                       disabled
                       title={t.appleSignInUnavailable}
                       aria-label={t.appleSignInUnavailable}
-                      className="flex min-w-0 w-full items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white px-3 py-3 text-sm font-semibold text-zinc-500 opacity-60 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-500"
+                      className="flex min-w-0 w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-semibold text-slate-600 opacity-60 "
                     >
                       <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d={siApple.path} />
@@ -595,7 +589,7 @@ export const AuthPage: React.FC = () => {
             {mode === 'register' && (
               <form onSubmit={handleRegister} className="space-y-3">
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     {t.nameLabel}
                   </label>
                   <input
@@ -603,12 +597,12 @@ export const AuthPage: React.FC = () => {
                     value={regName}
                     onChange={(e) => setRegName(e.target.value)}
                     placeholder={t.namePlaceholder}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/70 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 text-sm focus:outline-hidden focus:border-amber-500 transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 placeholder-slate-400 text-sm focus:outline-hidden focus:border-blue-500 transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     {t.emailLabel}
                   </label>
                   <input
@@ -616,12 +610,12 @@ export const AuthPage: React.FC = () => {
                     value={regEmail}
                     onChange={(e) => setRegEmail(e.target.value)}
                     placeholder={t.emailPlaceholder}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/70 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 text-sm focus:outline-hidden focus:border-amber-500 transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 placeholder-slate-400 text-sm focus:outline-hidden focus:border-blue-500 transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     {t.phoneLabel}
                   </label>
                   <input
@@ -630,13 +624,13 @@ export const AuthPage: React.FC = () => {
                     onChange={(e) => setRegPhone(e.target.value)}
                     placeholder={t.phonePlaceholder}
                     maxLength={15}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/70 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 text-sm focus:outline-hidden focus:border-amber-500 transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 placeholder-slate-400 text-sm focus:outline-hidden focus:border-blue-500 transition-colors"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">
                       {t.ageLabel}
                     </label>
                     <input
@@ -646,17 +640,17 @@ export const AuthPage: React.FC = () => {
                       placeholder={t.agePlaceholder}
                       min={1}
                       max={120}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/70 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 text-sm focus:outline-hidden focus:border-amber-500 transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 placeholder-slate-400 text-sm focus:outline-hidden focus:border-blue-500 transition-colors"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">
                       {t.sexLabel}
                     </label>
                     <select
                       value={regSex}
                       onChange={(e) => setRegSex(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/70 text-zinc-900 dark:text-zinc-100 text-sm focus:outline-hidden focus:border-amber-500 transition-colors"
+                      className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 text-sm focus:outline-hidden focus:border-blue-500 transition-colors"
                     >
                       <option value="">—</option>
                       <option value="male">{t.sexMale}</option>
@@ -667,7 +661,7 @@ export const AuthPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     {t.passwordLabel}
                   </label>
                   <div className="relative">
@@ -678,12 +672,12 @@ export const AuthPage: React.FC = () => {
                       placeholder={t.passwordPlaceholder}
                       minLength={12}
                       maxLength={72}
-                      className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/70 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 text-sm focus:outline-hidden focus:border-amber-500 transition-colors"
+                      className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 placeholder-slate-400 text-sm focus:outline-hidden focus:border-blue-500 transition-colors"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPass((v) => !v)}
-                      className="absolute right-3 top-2.5 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300"
+                      className="absolute right-3 top-2.5 text-slate-600 hover:text-slate-700 "
                     >
                       {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -691,7 +685,7 @@ export const AuthPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     {t.confirmPasswordLabel}
                   </label>
                   <div className="relative">
@@ -702,12 +696,12 @@ export const AuthPage: React.FC = () => {
                       placeholder={t.confirmPasswordPlaceholder}
                       minLength={12}
                       maxLength={72}
-                      className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/70 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 text-sm focus:outline-hidden focus:border-amber-500 transition-colors"
+                      className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 placeholder-slate-400 text-sm focus:outline-hidden focus:border-blue-500 transition-colors"
                     />
                     <button
                       type="button"
                       onClick={() => setShowConfirm((v) => !v)}
-                      className="absolute right-3 top-2.5 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300"
+                      className="absolute right-3 top-2.5 text-slate-600 hover:text-slate-700 "
                     >
                       {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -717,17 +711,17 @@ export const AuthPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-lime-600 hover:from-amber-400 hover:to-lime-500 text-zinc-950 font-bold text-sm shadow-md shadow-amber-500/20 transition-all flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+                  className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
                 >
                   {loading ? <span className="animate-spin">⏳</span> : <Sparkles className="w-4 h-4" />}
                   <span>{t.registerBtn}</span>
                 </button>
 
-                <p className="text-center text-xs text-zinc-600 dark:text-zinc-400 pt-2">
+                <p className="text-center text-xs text-slate-700 pt-2">
                   <button
                     type="button"
                     onClick={() => changeMode('login')}
-                    className="text-amber-600 dark:text-amber-400 hover:underline font-semibold"
+                    className="text-blue-700 hover:underline font-semibold"
                   >
                     {t.goToLogin}
                   </button>
@@ -744,11 +738,11 @@ export const AuthPage: React.FC = () => {
                     <div
                       key={s}
                       className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold ${forgotStep === s
-                        ? 'bg-amber-500 text-zinc-950 ring-2 ring-amber-400/40'
-                        : forgotStep > s
-                          ? 'bg-lime-500 text-zinc-950'
-                          : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'
-                        }`}
+ ? 'bg-blue-600 text-white ring-2 ring-blue-400/40'
+ : forgotStep > s
+ ? 'bg-blue-600 text-white'
+ : 'bg-slate-100 text-slate-600'
+ }`}
                     >
                       {forgotStep > s ? '✓' : s}
                     </div>
@@ -758,11 +752,11 @@ export const AuthPage: React.FC = () => {
                 {/* STEP 1: Enter Email ID */}
                 {forgotStep === 1 && (
                   <form onSubmit={handleVerifyEmail} className="space-y-4">
-                    <div className="text-xs text-zinc-700 dark:text-zinc-300 font-medium">
+                    <div className="text-xs text-slate-700 font-medium">
                       {t.forgotStep1Title}
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                         {t.emailLabel}
                       </label>
                       <div className="relative">
@@ -771,15 +765,15 @@ export const AuthPage: React.FC = () => {
                           value={forgotEmail}
                           onChange={(e) => setForgotEmail(e.target.value)}
                           placeholder={t.emailPlaceholder}
-                          className="w-full px-3.5 py-2.5 pl-9 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/70 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 text-sm focus:outline-hidden focus:border-amber-500 transition-colors"
+                          className="w-full px-3.5 py-2.5 pl-9 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 placeholder-slate-400 text-sm focus:outline-hidden focus:border-blue-500 transition-colors"
                         />
-                        <Mail className="w-4 h-4 text-zinc-400 absolute left-3 top-3" />
+                        <Mail className="w-4 h-4 text-slate-600 absolute left-3 top-3" />
                       </div>
                     </div>
                     <button
                       type="submit"
                       disabled={loading}
-                      className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-lime-600 hover:from-amber-400 hover:to-lime-500 text-zinc-950 font-bold text-sm shadow-md transition-all cursor-pointer disabled:opacity-60"
+                      className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition-all cursor-pointer disabled:opacity-60"
                     >
                       {loading ? '...' : language === 'ta' ? 'மின்னஞ்சலை சரிபார்க்கவும்' : 'Verify Email'}
                     </button>
@@ -789,14 +783,14 @@ export const AuthPage: React.FC = () => {
                 {/* STEP 2: Confirm phone ownership without exposing stored digits */}
                 {forgotStep === 2 && (
                   <form onSubmit={handleVerifyPhone} className="space-y-4">
-                    <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs">
-                      <div className="text-zinc-600 dark:text-zinc-400 font-medium">
+                    <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs">
+                      <div className="text-slate-700 font-medium">
                         {t.phoneRecoveryPrompt}
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                         {t.phoneLast4Label}
                       </label>
                       <div className="relative">
@@ -806,16 +800,16 @@ export const AuthPage: React.FC = () => {
                           onChange={(e) => setLast4Digits(e.target.value.replace(/\D/g, '').slice(0, 4))}
                           placeholder={t.phoneLast4Placeholder}
                           maxLength={4}
-                          className="w-full px-3.5 py-2.5 pl-9 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/70 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 text-sm font-mono tracking-wider focus:outline-hidden focus:border-amber-500 transition-colors"
+                          className="w-full px-3.5 py-2.5 pl-9 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 placeholder-slate-400 text-sm font-mono tracking-wider focus:outline-hidden focus:border-blue-500 transition-colors"
                         />
-                        <Smartphone className="w-4 h-4 text-zinc-400 absolute left-3 top-3" />
+                        <Smartphone className="w-4 h-4 text-slate-600 absolute left-3 top-3" />
                       </div>
                     </div>
 
                     <button
                       type="submit"
                       disabled={loading}
-                      className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-lime-600 hover:from-amber-400 hover:to-lime-500 text-zinc-950 font-bold text-sm shadow-md transition-all cursor-pointer disabled:opacity-60"
+                      className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition-all cursor-pointer disabled:opacity-60"
                     >
                       {loading ? '...' : t.verifyPhoneBtn}
                     </button>
@@ -826,7 +820,7 @@ export const AuthPage: React.FC = () => {
                 {forgotStep === 3 && (
                   <form onSubmit={handleVerifyOtp} className="space-y-4">
                     <div>
-                      <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                         {t.enterOtpLabel}
                       </label>
                       <div className="relative">
@@ -836,16 +830,16 @@ export const AuthPage: React.FC = () => {
                           onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
                           placeholder={t.otpPlaceholder}
                           maxLength={6}
-                          className="w-full px-3.5 py-2.5 pl-9 text-center text-lg font-bold font-mono tracking-widest rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/70 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-hidden focus:border-amber-500 transition-colors"
+                          className="w-full px-3.5 py-2.5 pl-9 text-center text-lg font-bold font-mono tracking-widest rounded-xl border border-slate-200 bg-slate-50 text-slate-900 placeholder-slate-400 focus:outline-hidden focus:border-blue-500 transition-colors"
                         />
-                        <KeyRound className="w-4 h-4 text-zinc-400 absolute left-3 top-3.5" />
+                        <KeyRound className="w-4 h-4 text-slate-600 absolute left-3 top-3.5" />
                       </div>
                     </div>
 
                     <button
                       type="submit"
                       disabled={loading}
-                      className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-lime-600 hover:from-amber-400 hover:to-lime-500 text-zinc-950 font-bold text-sm shadow-md transition-all cursor-pointer disabled:opacity-60"
+                      className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition-all cursor-pointer disabled:opacity-60"
                     >
                       {loading ? '...' : t.verifyOtpBtn}
                     </button>
@@ -856,7 +850,7 @@ export const AuthPage: React.FC = () => {
                 {forgotStep === 4 && (
                   <form onSubmit={handleResetPassword} className="space-y-3.5">
                     <div>
-                      <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                         {t.newPasswordLabel}
                       </label>
                       <div className="relative">
@@ -867,12 +861,12 @@ export const AuthPage: React.FC = () => {
                           placeholder={t.newPasswordPlaceholder}
                           minLength={12}
                           maxLength={72}
-                          className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/70 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 text-sm focus:outline-hidden focus:border-amber-500 transition-colors"
+                          className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 placeholder-slate-400 text-sm focus:outline-hidden focus:border-blue-500 transition-colors"
                         />
                         <button
                           type="button"
                           onClick={() => setShowPass((v) => !v)}
-                          className="absolute right-3 top-2.5 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300"
+                          className="absolute right-3 top-2.5 text-slate-600 hover:text-slate-700 "
                         >
                           {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                         </button>
@@ -880,7 +874,7 @@ export const AuthPage: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                         {t.confirmNewPasswordLabel}
                       </label>
                       <div className="relative">
@@ -891,12 +885,12 @@ export const AuthPage: React.FC = () => {
                           placeholder={t.confirmNewPasswordPlaceholder}
                           minLength={12}
                           maxLength={72}
-                          className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/70 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 text-sm focus:outline-hidden focus:border-amber-500 transition-colors"
+                          className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 placeholder-slate-400 text-sm focus:outline-hidden focus:border-blue-500 transition-colors"
                         />
                         <button
                           type="button"
                           onClick={() => setShowConfirm((v) => !v)}
-                          className="absolute right-3 top-2.5 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300"
+                          className="absolute right-3 top-2.5 text-slate-600 hover:text-slate-700 "
                         >
                           {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                         </button>
@@ -906,7 +900,7 @@ export const AuthPage: React.FC = () => {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-lime-600 hover:from-amber-400 hover:to-lime-500 text-zinc-950 font-bold text-sm shadow-md transition-all cursor-pointer disabled:opacity-60"
+                      className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition-all cursor-pointer disabled:opacity-60"
                     >
                       {loading ? '...' : t.resetPasswordBtn}
                     </button>
@@ -918,7 +912,7 @@ export const AuthPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => changeMode('login')}
-                    className="text-xs text-zinc-600 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 inline-flex items-center gap-1 font-semibold"
+                    className="text-xs text-slate-700 hover:text-blue-700 inline-flex items-center gap-1 font-semibold"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>{t.backToLogin}</span>
@@ -929,12 +923,12 @@ export const AuthPage: React.FC = () => {
           </div>
 
           {/* Company footer */}
-          <div className="mt-4 text-center text-xs text-zinc-500 dark:text-zinc-500">
+          <div className="mt-4 text-center text-xs text-slate-600 ">
             <a
               href="https://vitasyn.in/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+              className="inline-flex items-center gap-1 hover:text-blue-700 transition-colors"
             >
               <span>{t.companyName}</span>
               <ExternalLink className="w-3 h-3" />

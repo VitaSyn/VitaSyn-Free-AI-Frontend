@@ -35,9 +35,6 @@ export async function downloadReportPdf(element: HTMLElement, filename: string) 
           backgroundColor: '#ffffff',
           windowWidth: 640,
           onclone: (clonedDocument: Document, clonedElement: HTMLElement) => {
-            clonedDocument.documentElement.classList.remove('dark');
-            clonedDocument.body.classList.remove('dark');
-
             const report = clonedElement.matches('[data-pdf-report]')
               ? clonedElement
               : clonedDocument.querySelector<HTMLElement>('.html2pdf__container [data-pdf-report]');

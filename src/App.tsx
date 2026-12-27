@@ -84,22 +84,22 @@ const ProfileCompletionModal: React.FC<{ token: string }> = ({ token }) => {
         role="dialog"
         aria-modal="true"
         aria-labelledby="profile-completion-title"
-        className="w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-6 shadow-2xl dark:border-[#273526] dark:bg-[#121812]"
+        className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl "
       >
-        <h2 id="profile-completion-title" className="text-xl font-bold text-zinc-900 dark:text-zinc-50">
+        <h2 id="profile-completion-title" className="text-xl font-bold text-slate-900 ">
           {copy.title}
         </h2>
-        <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-2 text-sm text-slate-700 ">
           {copy.description}
         </p>
         {error && (
-          <div role="alert" className="mt-4 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-600 dark:text-red-400">
+          <div role="alert" className="mt-4 rounded-xl border border-blue-500/20 bg-blue-500/10 p-3 text-sm text-blue-700 ">
             {error}
           </div>
         )}
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div>
-            <label htmlFor="profile-name" className="mb-1.5 block text-sm font-semibold text-zinc-700 dark:text-zinc-300">
+            <label htmlFor="profile-name" className="mb-1.5 block text-sm font-semibold text-slate-700 ">
               {copy.name}
             </label>
             <input
@@ -110,11 +110,11 @@ const ProfileCompletionModal: React.FC<{ token: string }> = ({ token }) => {
               required
               value={name}
               onChange={(event) => setName(event.target.value)}
-              className="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-3 text-zinc-900 outline-none transition-colors focus:border-amber-500 dark:border-zinc-700 dark:bg-zinc-900/70 dark:text-zinc-100"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-slate-900 outline-none transition-colors focus:border-blue-500 "
             />
           </div>
           <div>
-            <label htmlFor="profile-age" className="mb-1.5 block text-sm font-semibold text-zinc-700 dark:text-zinc-300">
+            <label htmlFor="profile-age" className="mb-1.5 block text-sm font-semibold text-slate-700 ">
               {copy.age}
             </label>
             <input
@@ -126,13 +126,13 @@ const ProfileCompletionModal: React.FC<{ token: string }> = ({ token }) => {
               required
               value={age}
               onChange={(event) => setAge(event.target.value)}
-              className="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-3 text-zinc-900 outline-none transition-colors focus:border-amber-500 dark:border-zinc-700 dark:bg-zinc-900/70 dark:text-zinc-100"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-slate-900 outline-none transition-colors focus:border-blue-500 "
             />
           </div>
           <button
             type="submit"
             disabled={loading || !isProfileValid}
-            className="w-full rounded-xl bg-gradient-to-r from-amber-500 to-lime-600 py-3 text-sm font-bold text-zinc-950 shadow-md shadow-amber-500/20 transition-all disabled:cursor-not-allowed disabled:opacity-50"
+            className="w-full rounded-xl bg-blue-600 py-3 text-sm font-bold text-white shadow-sm transition-all disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? copy.saving : copy.submit}
           </button>
@@ -161,18 +161,18 @@ const AgeNoticeModal: React.FC<{ onAccept: () => void }> = ({ onAccept }) => {
       role="dialog"
       aria-modal="true"
       aria-labelledby="age-notice-title"
-      className="w-full max-w-md rounded-2xl border border-amber-300 bg-white p-6 shadow-2xl dark:border-amber-700 dark:bg-[#121812]"
+      className="w-full max-w-md rounded-2xl border border-blue-300 bg-white p-6 shadow-2xl "
     >
-      <h2 id="age-notice-title" className="text-xl font-bold text-zinc-900 dark:text-zinc-50">
+      <h2 id="age-notice-title" className="text-xl font-bold text-slate-900 ">
         {copy.title}
       </h2>
-      <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-300">
+      <p className="mt-3 text-sm leading-6 text-slate-700 ">
         {copy.description}
       </p>
       <button
         type="button"
         onClick={onAccept}
-        className="mt-6 w-full rounded-xl bg-gradient-to-r from-amber-500 to-lime-600 py-3 text-sm font-bold text-zinc-950 shadow-md shadow-amber-500/20 transition-all"
+        className="mt-6 w-full rounded-xl bg-blue-600 py-3 text-sm font-bold text-white shadow-sm transition-all"
       >
         {copy.accept}
       </button>
@@ -221,14 +221,14 @@ const AppContent: React.FC = () => {
 
   if (user?.profileComplete === false && token) {
     return (
-      <div className="flex h-[100dvh] w-screen items-center justify-center overflow-hidden bg-[#fafafa] dark:bg-[#0b0f0b]">
+      <div className="flex h-[100dvh] w-screen items-center justify-center overflow-hidden bg-slate-50">
         <ProfileCompletionModal token={token} />
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-[100dvh] w-full bg-[#fafafa] dark:bg-[#0b0f0b] text-zinc-900 dark:text-zinc-100 transition-colors duration-200">
+    <div className="flex min-h-[100dvh] w-full bg-slate-50 text-slate-900">
       {/* ChatGPT-style Collapsible Sidebar */}
       <Sidebar
         currentTab={currentTab}

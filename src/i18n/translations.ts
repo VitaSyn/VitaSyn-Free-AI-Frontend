@@ -10,8 +10,6 @@ export interface Translations {
   navEye: string;
   navHistory: string;
   navLogout: string;
-  lightMode: string;
-  darkMode: string;
   languageName: string;
 
   // Auth
@@ -299,8 +297,6 @@ export const translations: Record<Language, Translations> = {
     navEye: 'Eye Checkup',
     navHistory: 'Past Reports',
     navLogout: 'Sign Out',
-    lightMode: 'Light Mode',
-    darkMode: 'Dark Mode',
     languageName: 'தமிழ் (Tamil)',
 
     // Auth
@@ -610,8 +606,6 @@ export const translations: Record<Language, Translations> = {
     navEye: 'கண் பரிசோதனை',
     navHistory: 'கடந்த அறிக்கைகள்',
     navLogout: 'வெளியேறு',
-    lightMode: 'பகல் முறை',
-    darkMode: 'இரவு முறை',
     languageName: 'English',
 
     // Auth - Tamil

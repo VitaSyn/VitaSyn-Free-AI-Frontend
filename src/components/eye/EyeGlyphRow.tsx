@@ -6,8 +6,8 @@ interface EyeGlyphProps {
   size?: number;
 }
 
-const OPEN_CLASS = 'text-lime-500';
-const CLOSED_CLASS = 'text-amber-500';
+const OPEN_CLASS = 'text-blue-700';
+const CLOSED_CLASS = 'text-blue-700';
 
 /**
  * Single animated eye glyph. Open eyes show a pulsing iris, closed eyes show a
@@ -32,7 +32,7 @@ const EyeGlyph: React.FC<EyeGlyphProps> = ({ isOpen, size = 56 }) => {
         stroke="currentColor"
         strokeWidth="5"
         strokeLinecap="round"
-        className="text-zinc-400 dark:text-zinc-600"
+        className="text-slate-600 "
       />
 
       {isOpen ? (
@@ -69,7 +69,7 @@ const EyeGlyph: React.FC<EyeGlyphProps> = ({ isOpen, size = 56 }) => {
         stroke="currentColor"
         strokeWidth="3"
         strokeLinecap="round"
-        className="text-zinc-400/70 dark:text-zinc-600/70"
+        className="text-slate-600/70 "
       />
     </svg>
   );

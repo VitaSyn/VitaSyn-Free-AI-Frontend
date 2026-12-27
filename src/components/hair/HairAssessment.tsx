@@ -67,7 +67,7 @@ function HairChoiceQuestion<T extends string>({
 }: HairChoiceQuestionProps<T>) {
   return (
     <div className="space-y-1.5">
-      <label className="block text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+      <label className="block text-xs sm:text-sm font-semibold text-slate-800 ">
         {title}
       </label>
       <div className={`grid gap-2 ${options.length > 2 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-2'}`}>
@@ -78,10 +78,10 @@ function HairChoiceQuestion<T extends string>({
             onClick={() => onChange(option.value)}
             aria-pressed={value === option.value}
             className={`min-h-[44px] py-2 px-2 rounded-xl text-[11px] sm:text-xs font-semibold border transition-all text-center flex items-center justify-center cursor-pointer touch-manipulation active:scale-[0.98] ${
-              value === option.value
-                ? 'bg-amber-400/20 border-amber-500 text-amber-700 dark:text-amber-300 shadow-xs'
-                : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-amber-400/40'
-            }`}
+ value === option.value
+ ? 'bg-blue-400/20 border-blue-500 text-blue-700 shadow-xs'
+ : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-blue-400/40'
+ }`}
           >
             <span>{option.label}</span>
           </button>
@@ -317,7 +317,7 @@ export const HairAssessment: React.FC = () => {
             particleCount: 80,
             spread: 70,
             origin: { y: 0.6 },
-            colors: ['#f59e0b', '#84cc16', '#a855f7'],
+            colors: ['#1d4ed8', '#3b82f6', '#93c5fd'],
           });
         } catch {
           // ignore
@@ -377,32 +377,32 @@ export const HairAssessment: React.FC = () => {
     <div className="mx-auto w-full max-w-5xl pb-4">
       {/* Compact Header Banner */}
       <div className="page-fit-band mb-2 sm:mb-3 text-center">
-        <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-600 dark:text-amber-300 text-[11px] font-semibold mb-1">
+        <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-blue-400/15 border border-blue-400/30 text-blue-700 text-[11px] font-semibold mb-1">
           <Sparkles className="w-3 h-3" />
           <span>{t.hairAiBanner}</span>
         </div>
-        <h1 className="text-lg sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 leading-tight">
+        <h1 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 leading-tight">
           {t.hairTitle}
         </h1>
-        <p className="text-[11px] sm:text-xs text-zinc-700 dark:text-zinc-300 leading-snug">
+        <p className="text-[11px] sm:text-xs text-slate-700 leading-snug">
           {t.hairSubtitle}
         </p>
       </div>
 
       {errorMsg && (
-        <div className="page-fit-band mb-2 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-xs flex items-center gap-2">
+        <div className="page-fit-band mb-2 p-3 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-700 text-xs flex items-center gap-2">
           <AlertTriangle className="w-4 h-4 shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}
 
       {step === 'instructions' && (
-        <section className="w-full flex flex-col bg-white dark:bg-[#121812] border border-zinc-200 dark:border-[#273526] rounded-2xl p-4 sm:p-6 shadow-sm">
+        <section className="w-full flex flex-col bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm">
           <div className="page-fit-band text-center">
-            <h2 className="text-base sm:text-xl font-bold text-zinc-900 dark:text-zinc-50">
+            <h2 className="text-base sm:text-xl font-bold text-slate-900 ">
               {language === 'ta' ? 'புகைப்படம் எடுப்பதற்கு முன்' : 'Before You Take a Photo'}
             </h2>
-            <p className="mt-1 text-[11px] sm:text-xs text-zinc-700 dark:text-zinc-300">
+            <p className="mt-1 text-[11px] sm:text-xs text-slate-700 ">
               {language === 'ta'
                 ? 'தெளிவான புகைப்படத்திற்கு கீழே உள்ள வழிமுறைகளைப் பின்பற்றவும்.'
                 : 'For a clear photo, please follow these guidelines.'}
@@ -456,26 +456,26 @@ export const HairAssessment: React.FC = () => {
             ].map(({ icon: Icon, text }, index) => (
               <li
                 key={text}
-                className="flex items-start gap-2.5 p-2.5 sm:p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800"
+                className="flex items-start gap-2.5 p-2.5 sm:p-3 rounded-xl bg-slate-50 border border-slate-200 "
               >
-                <span className="w-6 h-6 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                <span className="w-6 h-6 rounded-full bg-blue-500/15 text-blue-700 flex items-center justify-center shrink-0">
                   <Icon className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
-                <span className="text-xs sm:text-[13px] text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                  <span className="font-bold text-zinc-900 dark:text-zinc-100">{index + 1}. </span>
+                <span className="text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                  <span className="font-bold text-slate-900 ">{index + 1}. </span>
                   {text}
                 </span>
               </li>
             ))}
           </ul>
 
-          <div className="page-fit-band mt-3 p-3 rounded-xl bg-amber-500/10 border border-amber-500/25">
-            <p className="text-[11px] sm:text-xs font-bold text-amber-800 dark:text-amber-200 leading-relaxed">
+          <div className="page-fit-band mt-3 p-3 rounded-xl bg-blue-500/10 border border-blue-500/25">
+            <p className="text-[11px] sm:text-xs font-bold text-blue-700 leading-relaxed">
               {language === 'ta' ? 'எச்சரிக்கை:' : 'Caution:'}
             </p>
-            <ul className="mt-1.5 space-y-1.5 text-[11px] sm:text-xs text-amber-800 dark:text-amber-200 leading-relaxed">
+            <ul className="mt-1.5 space-y-1.5 text-[11px] sm:text-xs text-blue-700 leading-relaxed">
               <li className="flex items-start gap-2">
-                <span className="text-amber-600 dark:text-amber-400 font-bold shrink-0 leading-none mt-0.5">•</span>
+                <span className="text-blue-700 font-bold shrink-0 leading-none mt-0.5">•</span>
                 <span>
                   {language === 'ta'
                     ? 'ஒரு புகைப்படத்தால் அனைத்து தலைச்சருமம் அல்லது முடி நிலைகளையும் நம்பகமாகக் கண்டறிய முடியாது.'
@@ -483,7 +483,7 @@ export const HairAssessment: React.FC = () => {
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-amber-600 dark:text-amber-400 font-bold shrink-0 leading-none mt-0.5">•</span>
+                <span className="text-blue-700 font-bold shrink-0 leading-none mt-0.5">•</span>
                 <span>
                   {language === 'ta'
                     ? 'இது வரையறுக்கப்பட்ட பார்வை மட்டுமே; நோயைக் கண்டறிவதல்ல.'
@@ -497,7 +497,7 @@ export const HairAssessment: React.FC = () => {
             <button
               type="button"
               onClick={() => setStep('upload')}
-              className="w-full sm:w-auto min-h-[44px] flex items-center justify-center gap-2 px-8 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-lime-600 hover:from-amber-400 hover:to-lime-500 text-zinc-950 font-bold text-sm shadow-md shadow-amber-500/20 transition-all cursor-pointer touch-manipulation active:scale-[0.98]"
+              className="w-full sm:w-auto min-h-[44px] flex items-center justify-center gap-2 px-8 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition-all cursor-pointer touch-manipulation active:scale-[0.98]"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>{language === 'ta' ? 'நான் ஒப்புக்கொள்கிறேன்' : 'I Agree'}</span>
@@ -508,14 +508,14 @@ export const HairAssessment: React.FC = () => {
 
       {/* STEP 1: UPLOAD & VERIFY */}
       {(step === 'upload' || step === 'verifying') && (
-        <div className="w-full flex flex-col bg-white dark:bg-[#121812] border border-zinc-200 dark:border-[#273526] rounded-2xl p-4 sm:p-6 shadow-sm">
+        <div className="w-full flex flex-col bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm">
           <div className="page-fit-band flex items-center gap-3 mb-3">
-            <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-500 font-bold text-sm shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-700 font-bold text-sm shrink-0">
               1
             </div>
             <div>
-              <h2 className="text-sm sm:text-base font-bold text-zinc-900 dark:text-zinc-100">{t.uploadTitle}</h2>
-              <p className="text-[11px] text-zinc-700 dark:text-zinc-300">{t.uploadDesc}</p>
+              <h2 className="text-sm sm:text-base font-bold text-slate-900 ">{t.uploadTitle}</h2>
+              <p className="text-[11px] text-slate-700 ">{t.uploadDesc}</p>
             </div>
           </div>
 
@@ -531,10 +531,10 @@ export const HairAssessment: React.FC = () => {
           <div
             onClick={triggerFileInput}
             className={`min-h-[240px] sm:min-h-[320px] flex items-center justify-center border-2 border-dashed rounded-xl p-3 text-center cursor-pointer transition-all duration-200 touch-manipulation ${
-              imagePreview
-                ? 'border-amber-500/60 bg-amber-500/5'
-                : 'border-zinc-300 dark:border-zinc-700 hover:border-amber-500/50 hover:bg-zinc-50 dark:hover:bg-zinc-900/50'
-            }`}
+ imagePreview
+ ? 'border-blue-500/60 bg-blue-500/5'
+ : 'border-slate-300 hover:border-blue-500/50 hover:bg-slate-50 '
+ }`}
           >
             {imagePreview ? (
               <div className="flex flex-col items-center gap-2">
@@ -542,30 +542,30 @@ export const HairAssessment: React.FC = () => {
                   <img
                     src={imagePreview}
                     alt="Scalp Preview"
-                    className="max-h-40 sm:max-h-64 max-w-full rounded-lg object-contain border border-zinc-200 dark:border-zinc-700 shadow-sm"
+                    className="max-h-40 sm:max-h-64 max-w-full rounded-lg object-contain border border-slate-200 shadow-sm"
                   />
                   <span className="absolute bottom-2 right-2 text-[10px] bg-black/70 text-white px-2 py-0.5 rounded-md backdrop-blur-xs">
                     {t.tapToChangePhoto}
                   </span>
                 </div>
-                <p className="text-xs text-zinc-700 dark:text-zinc-300 font-medium truncate max-w-xs">
+                <p className="text-xs text-slate-700 font-medium truncate max-w-xs">
                   {selectedImage?.name || t.selectedPhotoLabel}
                 </p>
               </div>
             ) : (
               <div className="flex flex-col items-center justify-center py-3">
-                <div className="p-3 rounded-full bg-amber-500/10 text-amber-500 mb-2">
+                <div className="p-3 rounded-full bg-blue-500/10 text-blue-700 mb-2">
                   <UploadCloud className="w-7 h-7" />
                 </div>
-                <p className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">{t.choosePhoto}</p>
-                <p className="text-[11px] text-zinc-600 dark:text-zinc-400 mt-1">PNG, JPG, WEBP up to 15MB</p>
+                <p className="text-sm font-semibold text-slate-800 ">{t.choosePhoto}</p>
+                <p className="text-[11px] text-slate-700 mt-1">PNG, JPG, WEBP up to 15MB</p>
               </div>
             )}
           </div>
 
           {/* Optional User Description */}
           <div className="page-fit-band mt-3">
-            <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
+            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
               {t.photoDescriptionLabel}
             </label>
             <textarea
@@ -573,7 +573,7 @@ export const HairAssessment: React.FC = () => {
               onChange={(e) => setDescription(e.target.value)}
               placeholder={t.photoDescriptionPlaceholder}
               rows={2}
-              className="w-full text-sm px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/70 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-hidden focus:border-amber-500 transition-colors resize-none"
+              className="w-full text-sm px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 placeholder-slate-400 focus:outline-hidden focus:border-blue-500 transition-colors resize-none"
             />
           </div>
 
@@ -583,10 +583,10 @@ export const HairAssessment: React.FC = () => {
               onClick={verifyImage}
               disabled={step === 'verifying' || !imagePreview}
               className={`w-full sm:w-auto min-h-[44px] flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 shadow-md touch-manipulation ${
-                !imagePreview || step === 'verifying'
-                  ? 'bg-zinc-300 dark:bg-zinc-800 text-zinc-500 cursor-not-allowed'
-                  : 'bg-gradient-to-r from-amber-500 to-lime-600 hover:from-amber-400 hover:to-lime-500 text-zinc-950 font-bold shadow-amber-500/20 active:scale-[0.98] cursor-pointer'
-              }`}
+ !imagePreview || step === 'verifying'
+ ? 'bg-slate-200 text-slate-600 cursor-not-allowed'
+ : 'bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-blue-500/20 active:scale-[0.98] cursor-pointer'
+ }`}
             >
               {step === 'verifying' ? (
                 <>
@@ -606,19 +606,19 @@ export const HairAssessment: React.FC = () => {
 
       {/* REJECTED STATE: NOT HAIR */}
       {step === 'rejected' && (
-        <div className="w-full flex flex-col items-center justify-center bg-white dark:bg-[#121812] border border-red-500/30 dark:border-red-500/20 rounded-2xl p-6 text-center shadow-md">
-          <div className="w-14 h-14 rounded-full bg-red-500/10 text-red-500 flex items-center justify-center mb-3">
+        <div className="w-full flex flex-col items-center justify-center bg-white border border-blue-500/30 rounded-2xl p-6 text-center shadow-md">
+          <div className="w-14 h-14 rounded-full bg-blue-500/10 text-blue-700 flex items-center justify-center mb-3">
             <ShieldAlert className="w-7 h-7" />
           </div>
-          <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-100 mb-1.5">
+          <h2 className="text-lg font-bold text-slate-900 mb-1.5">
             {t.hairNotDetectedTitle}
           </h2>
-          <p className="text-xs text-zinc-700 dark:text-zinc-300 max-w-md mx-auto mb-4">
+          <p className="text-xs text-slate-700 max-w-md mx-auto mb-4">
             {verificationData?.description || t.hairNotDetectedDesc}
           </p>
 
           {imagePreview && (
-            <div className="max-w-xs w-full mb-4 p-2 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+            <div className="max-w-xs w-full mb-4 p-2 rounded-xl bg-slate-50 border border-slate-200 ">
               <img src={imagePreview} alt="Uploaded" className="max-h-32 rounded-lg mx-auto object-cover opacity-75" />
             </div>
           )}
@@ -629,7 +629,7 @@ export const HairAssessment: React.FC = () => {
               setSelectedImage(null);
               setImagePreview(null);
             }}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-all cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" />
             <span>{t.reuploadBtn}</span>
@@ -639,13 +639,13 @@ export const HairAssessment: React.FC = () => {
 
       {/* STEP 2: HAIR QUESTIONS */}
       {(step === 'questions' || step === 'analyzing') && (
-        <div className="w-full flex flex-col bg-white dark:bg-[#121812] border border-zinc-200 dark:border-[#273526] rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div className="w-full flex flex-col bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
           {/* Verified Badge Header */}
-          <div className="page-fit-band p-2.5 rounded-xl bg-lime-500/10 border border-lime-500/30">
+          <div className="page-fit-band p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/30">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <CheckCircle2 className="w-5 h-5 text-lime-500" />
-                <span className="text-xs font-bold text-lime-700 dark:text-lime-300">
+                <CheckCircle2 className="w-5 h-5 text-blue-700" />
+                <span className="text-xs font-bold text-blue-700 ">
                   {t.hairVerifiedTitle}
                 </span>
               </div>
@@ -653,12 +653,12 @@ export const HairAssessment: React.FC = () => {
                 <img
                   src={imagePreview}
                   alt="Hair Thumbnail"
-                  className="w-8 h-8 rounded-md object-cover border border-lime-500/40"
+                  className="w-8 h-8 rounded-md object-cover border border-blue-500/40"
                 />
               )}
             </div>
             {verificationData?.description && (
-              <div className="mt-1.5 text-[11px] leading-5 text-zinc-700 dark:text-zinc-300">
+              <div className="mt-1.5 text-[11px] leading-5 text-slate-700 ">
                 <p>
                   {language === 'ta' ? 'படத்தில் காணப்பட்ட நிலை:' : 'Visual hair stage:'}{' '}
                   <strong>
@@ -672,11 +672,11 @@ export const HairAssessment: React.FC = () => {
             )}
           </div>
 
-          <div className="page-fit-band border-b border-zinc-200 dark:border-zinc-800 pb-2 mt-2.5">
-            <h2 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+          <div className="page-fit-band border-b border-slate-200 pb-2 mt-2.5">
+            <h2 className="text-base font-bold text-slate-900 ">
               {t.hairStep2Title}
             </h2>
-            <p className="text-[11px] text-zinc-700 dark:text-zinc-300">
+            <p className="text-[11px] text-slate-700 ">
               {t.hairStep2Desc}
             </p>
           </div>
@@ -686,7 +686,7 @@ export const HairAssessment: React.FC = () => {
 
           {/* Question 1: Dryness */}
           <div className="space-y-1.5">
-            <label className="block text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+            <label className="block text-xs sm:text-sm font-semibold text-slate-800 ">
               {t.qDrynessTitle}
             </label>
             <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
@@ -701,10 +701,10 @@ export const HairAssessment: React.FC = () => {
                   onClick={() => setDryness(opt.key as 'dry' | 'normal' | 'oily')}
                   aria-pressed={dryness === opt.key}
                   className={`min-h-[44px] py-2 px-1 sm:px-2 rounded-xl text-[11px] sm:text-xs font-semibold border transition-all text-center flex items-center justify-center cursor-pointer touch-manipulation active:scale-[0.98] ${
-                    dryness === opt.key
-                      ? 'bg-amber-400/20 border-amber-500 text-amber-700 dark:text-amber-300 shadow-xs'
-                      : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-amber-400/40'
-                  }`}
+ dryness === opt.key
+ ? 'bg-blue-400/20 border-blue-500 text-blue-700 shadow-xs'
+ : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-blue-400/40'
+ }`}
                 >
                   <span className="truncate">{opt.label}</span>
                 </button>
@@ -714,7 +714,7 @@ export const HairAssessment: React.FC = () => {
 
           {/* Question 2: Growth Rate */}
           <div className="space-y-1.5">
-            <label className="block text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+            <label className="block text-xs sm:text-sm font-semibold text-slate-800 ">
               {t.qGrowthTitle}
             </label>
             <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
@@ -729,10 +729,10 @@ export const HairAssessment: React.FC = () => {
                   onClick={() => setGrowthRate(opt.key as 'fast' | 'medium' | 'slow')}
                   aria-pressed={growthRate === opt.key}
                   className={`min-h-[44px] py-2 px-1 sm:px-2 rounded-xl text-[11px] sm:text-xs font-semibold border transition-all text-center flex items-center justify-center cursor-pointer touch-manipulation active:scale-[0.98] ${
-                    growthRate === opt.key
-                      ? 'bg-lime-500/20 border-lime-500 text-lime-700 dark:text-lime-300 shadow-xs'
-                      : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-lime-400/40'
-                  }`}
+ growthRate === opt.key
+ ? 'bg-blue-500/20 border-blue-500 text-blue-700 shadow-xs'
+ : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-blue-400/40'
+ }`}
                 >
                   <span className="truncate">{opt.label}</span>
                 </button>
@@ -742,7 +742,7 @@ export const HairAssessment: React.FC = () => {
 
           {/* Question 3: Itching */}
           <div className="space-y-1.5">
-            <label className="block text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+            <label className="block text-xs sm:text-sm font-semibold text-slate-800 ">
               {t.qItchingTitle}
             </label>
             <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
@@ -751,10 +751,10 @@ export const HairAssessment: React.FC = () => {
                 onClick={() => setItching(true)}
                 aria-pressed={itching === true}
                 className={`min-h-[44px] py-2.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer touch-manipulation active:scale-[0.98] flex items-center justify-center ${
-                  itching === true
-                    ? 'bg-amber-500/20 border-amber-500 text-amber-700 dark:text-amber-300'
-                    : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300'
-                }`}
+ itching === true
+ ? 'bg-blue-500/20 border-blue-500 text-blue-700 '
+ : 'bg-slate-50 border-slate-200 text-slate-700 '
+ }`}
               >
                 {t.yes}
               </button>
@@ -763,10 +763,10 @@ export const HairAssessment: React.FC = () => {
                 onClick={() => setItching(false)}
                 aria-pressed={itching === false}
                 className={`min-h-[44px] py-2.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer touch-manipulation active:scale-[0.98] flex items-center justify-center ${
-                  itching === false
-                    ? 'bg-lime-500/20 border-lime-500 text-lime-700 dark:text-lime-300'
-                    : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300'
-                }`}
+ itching === false
+ ? 'bg-blue-500/20 border-blue-500 text-blue-700 '
+ : 'bg-slate-50 border-slate-200 text-slate-700 '
+ }`}
               >
                 {t.no}
               </button>
@@ -775,7 +775,7 @@ export const HairAssessment: React.FC = () => {
 
           {/* Question 4: Dandruff */}
           <div className="space-y-1.5">
-            <label className="block text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+            <label className="block text-xs sm:text-sm font-semibold text-slate-800 ">
               {t.qDandruffTitle}
             </label>
             <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
@@ -784,10 +784,10 @@ export const HairAssessment: React.FC = () => {
                 onClick={() => setDandruff(true)}
                 aria-pressed={dandruff === true}
                 className={`min-h-[44px] py-2.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer touch-manipulation active:scale-[0.98] flex items-center justify-center ${
-                  dandruff === true
-                    ? 'bg-amber-500/20 border-amber-500 text-amber-700 dark:text-amber-300'
-                    : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300'
-                }`}
+ dandruff === true
+ ? 'bg-blue-500/20 border-blue-500 text-blue-700 '
+ : 'bg-slate-50 border-slate-200 text-slate-700 '
+ }`}
               >
                 {t.yes}
               </button>
@@ -796,10 +796,10 @@ export const HairAssessment: React.FC = () => {
                 onClick={() => setDandruff(false)}
                 aria-pressed={dandruff === false}
                 className={`min-h-[44px] py-2.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer touch-manipulation active:scale-[0.98] flex items-center justify-center ${
-                  dandruff === false
-                    ? 'bg-lime-500/20 border-lime-500 text-lime-700 dark:text-lime-300'
-                    : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300'
-                }`}
+ dandruff === false
+ ? 'bg-blue-500/20 border-blue-500 text-blue-700 '
+ : 'bg-slate-50 border-slate-200 text-slate-700 '
+ }`}
               >
                 {t.no}
               </button>
@@ -808,7 +808,7 @@ export const HairAssessment: React.FC = () => {
 
           {/* Question 5: Head Lice */}
           <div className="space-y-1.5">
-            <label className="block text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+            <label className="block text-xs sm:text-sm font-semibold text-slate-800 ">
               {t.qLiceTitle}
             </label>
             <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
@@ -817,10 +817,10 @@ export const HairAssessment: React.FC = () => {
                 onClick={() => setHeadLice(true)}
                 aria-pressed={headLice === true}
                 className={`min-h-[44px] py-2.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer touch-manipulation active:scale-[0.98] flex items-center justify-center ${
-                  headLice === true
-                    ? 'bg-red-500/20 border-red-500 text-red-700 dark:text-red-300'
-                    : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300'
-                }`}
+ headLice === true
+ ? 'bg-blue-500/20 border-blue-500 text-blue-700 '
+ : 'bg-slate-50 border-slate-200 text-slate-700 '
+ }`}
               >
                 {t.yes}
               </button>
@@ -829,10 +829,10 @@ export const HairAssessment: React.FC = () => {
                 onClick={() => setHeadLice(false)}
                 aria-pressed={headLice === false}
                 className={`min-h-[44px] py-2.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer touch-manipulation active:scale-[0.98] flex items-center justify-center ${
-                  headLice === false
-                    ? 'bg-lime-500/20 border-lime-500 text-lime-700 dark:text-lime-300'
-                    : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300'
-                }`}
+ headLice === false
+ ? 'bg-blue-500/20 border-blue-500 text-blue-700 '
+ : 'bg-slate-50 border-slate-200 text-slate-700 '
+ }`}
               >
                 {t.no}
               </button>
@@ -922,10 +922,10 @@ export const HairAssessment: React.FC = () => {
           </div>
 
           {/* Submit Action */}
-          <div className="page-fit-band mt-3 pt-3 flex flex-col-reverse sm:flex-row items-center justify-between gap-3 border-t border-zinc-200 dark:border-zinc-800">
+          <div className="page-fit-band mt-3 pt-3 flex flex-col-reverse sm:flex-row items-center justify-between gap-3 border-t border-slate-200 ">
             <button
               onClick={() => setStep('upload')}
-              className="w-full sm:w-auto min-h-[40px] text-xs text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 flex items-center justify-center gap-1 cursor-pointer touch-manipulation"
+              className="w-full sm:w-auto min-h-[40px] text-xs text-slate-700 hover:text-slate-900 flex items-center justify-center gap-1 cursor-pointer touch-manipulation"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>{t.backToUpload}</span>
@@ -934,7 +934,7 @@ export const HairAssessment: React.FC = () => {
             <button
               onClick={submitAnalysis}
               disabled={step === 'analyzing'}
-              className="w-full sm:w-auto min-h-[44px] flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-lime-600 hover:from-amber-400 hover:to-lime-500 text-zinc-950 font-bold text-sm shadow-md shadow-amber-500/20 active:scale-[0.98] transition-all cursor-pointer touch-manipulation"
+              className="w-full sm:w-auto min-h-[44px] flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm active:scale-[0.98] transition-all cursor-pointer touch-manipulation"
             >
               {step === 'analyzing' ? (
                 <>
@@ -958,41 +958,41 @@ export const HairAssessment: React.FC = () => {
           <div
             ref={reportPdfRef}
             data-pdf-report
-            className="bg-white dark:bg-[#121812] border border-amber-400/40 dark:border-lime-500/30 rounded-2xl p-4 sm:p-6 shadow-lg relative overflow-hidden"
+            className="bg-white border border-blue-400/40 rounded-2xl p-4 sm:p-6 shadow-lg relative overflow-hidden"
           >
-            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-amber-400/10 to-lime-500/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
+            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-blue-400/10 to-blue-500/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
 
             {/* Top Bar of Report */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
               <div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-blue-700 ">
                   {displayReport.uniqueResultCode}
                 </div>
-                <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50 mt-0.5">
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">
                   {displayReport.title}
                 </h2>
-                <p className="text-xs text-zinc-700 dark:text-zinc-300 mt-1">
+                <p className="text-xs text-slate-700 mt-1">
                   {t.hairReportEval}
                 </p>
               </div>
 
               {/* Score Meter */}
-              <div className="flex items-center justify-between sm:justify-end gap-3 bg-zinc-50 dark:bg-zinc-900/80 p-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 w-full sm:w-auto shrink-0">
+              <div className="flex items-center justify-between sm:justify-end gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-200 w-full sm:w-auto shrink-0">
                 <div className="text-left sm:text-right">
-                  <div className="text-[10px] uppercase font-bold text-zinc-600 dark:text-zinc-400">
+                  <div className="text-[10px] uppercase font-bold text-slate-700 ">
                     {t.overallScore}
                   </div>
-                  <div className="text-2xl font-black text-amber-600 dark:text-amber-400">
+                  <div className="text-2xl font-black text-blue-700 ">
                     {displayReport.healthScore}
-                    <span className="text-xs text-zinc-600 dark:text-zinc-400 font-normal">/100</span>
+                    <span className="text-xs text-slate-700 font-normal">/100</span>
                   </div>
-                  <div className="mt-1 text-[10px] text-zinc-600 dark:text-zinc-400">
+                  <div className="mt-1 text-[10px] text-slate-700 ">
                     {language === 'ta'
                       ? `முடி நிலை ${displayReport.hairStageScore}/40 · கேள்விகள் ${displayReport.symptomScore}/60`
                       : `Hair stage ${displayReport.hairStageScore}/40 · Questions ${displayReport.symptomScore}/60`}
                   </div>
                 </div>
-                <div className="w-12 h-12 rounded-full border-4 border-amber-400/40 border-t-lime-500 flex items-center justify-center font-bold text-xs text-zinc-800 dark:text-zinc-200">
+                <div className="w-12 h-12 rounded-full border-4 border-blue-400/40 border-t-blue-500 flex items-center justify-center font-bold text-xs text-slate-800 ">
                   {displayReport.healthScore >= 75
                     ? language === 'ta' ? 'நன்று' : 'Good'
                     : displayReport.healthScore >= 50
@@ -1002,21 +1002,21 @@ export const HairAssessment: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-5 p-4 rounded-xl bg-lime-500/5 border border-lime-500/20">
-              <div className="text-[11px] uppercase font-bold tracking-wider text-zinc-600 dark:text-zinc-400 mb-1">
+            <div className="mt-5 p-4 rounded-xl bg-blue-500/5 border border-blue-500/20">
+              <div className="text-[11px] uppercase font-bold tracking-wider text-slate-700 mb-1">
                 {language === 'ta' ? 'பட அடிப்படையிலான முடி நிலை' : 'Image-based hair coverage stage'}
               </div>
-              <div className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+              <div className="text-sm font-bold text-slate-900 ">
                 {language === 'ta' ? 'நிலை' : 'Stage'} {displayReport.hairStage}/7 —{' '}
                 {getHairStageLabel(displayReport.hairStage, language)}
-                <span className="ml-2 font-semibold text-lime-700 dark:text-lime-300">
+                <span className="ml-2 font-semibold text-blue-700 ">
                   ({displayReport.hairStageScore}/40)
                 </span>
               </div>
-              <p className="mt-1 text-xs text-zinc-700 dark:text-zinc-300">
+              <p className="mt-1 text-xs text-slate-700 ">
                 {displayReport.hairStageDescription}
               </p>
-              <p className="mt-2 text-[10px] text-zinc-600 dark:text-zinc-400">
+              <p className="mt-2 text-[10px] text-slate-700 ">
                 {language === 'ta'
                   ? 'இது புகைப்படத்தில் தெரியும் முடி அடர்த்தியின் AI மதிப்பீடு மட்டுமே; மருத்துவ நோயறிதல் அல்ல.'
                   : 'This is an AI estimate of visible hair coverage in the photo, not a medical diagnosis.'}
@@ -1024,19 +1024,19 @@ export const HairAssessment: React.FC = () => {
             </div>
 
             {/* Primary Condition Diagnostic Badge */}
-            <div className="mt-5 p-4 rounded-xl bg-gradient-to-r from-amber-500/10 to-lime-500/10 border border-amber-400/30">
-              <div className="text-[11px] uppercase font-bold tracking-wider text-zinc-600 dark:text-zinc-400 mb-1">
+            <div className="mt-5 p-4 rounded-xl bg-blue-50 border border-blue-400/30">
+              <div className="text-[11px] uppercase font-bold tracking-wider text-slate-700 mb-1">
                 {t.conditionBadge}
               </div>
-              <div className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100">
+              <div className="text-base sm:text-lg font-bold text-slate-900 ">
                 {displayReport.condition}
               </div>
             </div>
 
             {/* AI Clinical Narrative */}
-            <div className="mt-5 p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
-              <div className="flex items-center gap-2 font-bold text-zinc-900 dark:text-zinc-100 mb-2">
-                <Sparkles className="w-4 h-4 text-amber-500" />
+            <div className="mt-5 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm leading-relaxed text-slate-700 ">
+              <div className="flex items-center gap-2 font-bold text-slate-900 mb-2">
+                <Sparkles className="w-4 h-4 text-blue-700" />
                 <span>{t.hairClinicalConsult}</span>
               </div>
               <p className="whitespace-pre-line">{displayReport.overview}</p>
@@ -1045,17 +1045,17 @@ export const HairAssessment: React.FC = () => {
             {/* Findings & Highlights */}
             {displayReport.clinicalFindings && displayReport.clinicalFindings.length > 0 && (
               <div className="mt-5">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-2 flex items-center gap-1.5">
-                  <FileText className="w-3.5 h-3.5 text-lime-500" />
+                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2 flex items-center gap-1.5">
+                  <FileText className="w-3.5 h-3.5 text-blue-700" />
                   <span>{t.keyFindings}</span>
                 </h3>
                 <ul className="space-y-1.5">
                   {displayReport.clinicalFindings.map((f: string, idx: number) => (
                     <li
                       key={idx}
-                      className="text-xs text-zinc-700 dark:text-zinc-300 flex items-start gap-2 bg-zinc-50 dark:bg-zinc-900/40 p-2 rounded-lg border border-zinc-200/60 dark:border-zinc-800/60"
+                      className="text-xs text-slate-700 flex items-start gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200/60 "
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5 shrink-0" />
                       <span>{f}</span>
                     </li>
                   ))}
@@ -1065,30 +1065,30 @@ export const HairAssessment: React.FC = () => {
 
             {/* Do's and Don'ts */}
             <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-4 rounded-xl bg-lime-500/5 border border-lime-500/20">
-                <div className="flex items-center gap-2 text-xs font-bold text-lime-700 dark:text-lime-400 mb-2 uppercase tracking-wider">
+              <div className="p-4 rounded-xl bg-blue-500/5 border border-blue-500/20">
+                <div className="flex items-center gap-2 text-xs font-bold text-blue-700 mb-2 uppercase tracking-wider">
                   <CheckCircle2 className="w-4 h-4" />
                   <span>{t.recommendedDos}</span>
                 </div>
                 <ul className="space-y-2">
                   {displayReport.dos?.map((item: string, idx: number) => (
-                    <li key={idx} className="text-xs text-zinc-700 dark:text-zinc-300 flex items-start gap-2">
-                      <span className="text-lime-500 font-bold">✓</span>
+                    <li key={idx} className="text-xs text-slate-700 flex items-start gap-2">
+                      <span className="text-blue-700 font-bold">✓</span>
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="p-4 rounded-xl bg-amber-500/5 border border-amber-500/20">
-                <div className="flex items-center gap-2 text-xs font-bold text-amber-700 dark:text-amber-400 mb-2 uppercase tracking-wider">
+              <div className="p-4 rounded-xl bg-blue-500/5 border border-blue-500/20">
+                <div className="flex items-center gap-2 text-xs font-bold text-blue-700 mb-2 uppercase tracking-wider">
                   <AlertTriangle className="w-4 h-4" />
                   <span>{t.thingsToAvoid}</span>
                 </div>
                 <ul className="space-y-2">
                   {displayReport.donts?.map((item: string, idx: number) => (
-                    <li key={idx} className="text-xs text-zinc-700 dark:text-zinc-300 flex items-start gap-2">
-                      <span className="text-amber-500 font-bold">✕</span>
+                    <li key={idx} className="text-xs text-slate-700 flex items-start gap-2">
+                      <span className="text-blue-700 font-bold">✕</span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -1098,15 +1098,15 @@ export const HairAssessment: React.FC = () => {
 
             {/* Recommendations */}
             {displayReport.recommendations && displayReport.recommendations.length > 0 && (
-              <div className="mt-5 p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800">
-                <div className="text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 mb-2 flex items-center gap-1.5">
-                  <HelpCircle className="w-3.5 h-3.5 text-amber-500" />
+              <div className="mt-5 p-4 rounded-xl bg-slate-50 border border-slate-200 ">
+                <div className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2 flex items-center gap-1.5">
+                  <HelpCircle className="w-3.5 h-3.5 text-blue-700" />
                   <span>{t.expertRecommendations}</span>
                 </div>
                 <ul className="space-y-1.5">
                   {displayReport.recommendations.map((rec: string, idx: number) => (
-                    <li key={idx} className="text-xs text-zinc-700 dark:text-zinc-300 flex items-start gap-2">
-                      <span className="text-amber-500 font-bold">→</span>
+                    <li key={idx} className="text-xs text-slate-700 flex items-start gap-2">
+                      <span className="text-blue-700 font-bold">→</span>
                       <span>{rec}</span>
                     </li>
                   ))}
@@ -1115,27 +1115,27 @@ export const HairAssessment: React.FC = () => {
             )}
 
             {/* Lifestyle */}
-            <div className="mt-5 p-3.5 rounded-xl bg-amber-400/10 border border-amber-400/20 text-xs text-zinc-700 dark:text-zinc-300 flex items-start gap-2.5">
-              <Clock className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+            <div className="mt-5 p-3.5 rounded-xl bg-blue-400/10 border border-blue-400/20 text-xs text-slate-700 flex items-start gap-2.5">
+              <Clock className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
               <div>
-                <span className="font-bold text-zinc-900 dark:text-zinc-100">{t.lifestyleTip}: </span>
+                <span className="font-bold text-slate-900 ">{t.lifestyleTip}: </span>
                 <span>{displayReport.lifestyleGuidance}</span>
               </div>
             </div>
 
             {/* Disclaimer */}
-            <p className="mt-5 text-[11px] text-zinc-600 dark:text-zinc-400 italic text-center border-t border-zinc-200 dark:border-zinc-800 pt-3">
+            <p className="mt-5 text-[11px] text-slate-700 italic text-center border-t border-slate-200 pt-3">
               {displayReport.disclaimer || t.medicalDisclaimer}
             </p>
 
             {/* Actions */}
             <div
               data-pdf-ignore
-              className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-zinc-200 dark:border-zinc-800"
+              className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-200 "
             >
               <button
                 onClick={resetAssessment}
-                className="w-full sm:w-auto min-h-[44px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer touch-manipulation active:scale-[0.98]"
+                className="w-full sm:w-auto min-h-[44px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer touch-manipulation active:scale-[0.98]"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>{t.retakeTest}</span>
@@ -1145,7 +1145,7 @@ export const HairAssessment: React.FC = () => {
                 type="button"
                 onClick={saveHairReportPdf}
                 disabled={isSavingPdf}
-                className="w-full sm:w-auto min-h-[44px] flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-lime-600 hover:from-amber-400 hover:to-lime-500 text-zinc-950 font-bold text-xs shadow-md shadow-amber-500/20 transition-all cursor-pointer touch-manipulation active:scale-[0.98]"
+                className="w-full sm:w-auto min-h-[44px] flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition-all cursor-pointer touch-manipulation active:scale-[0.98]"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>{isSavingPdf ? t.savingPdf : t.savePdf}</span>

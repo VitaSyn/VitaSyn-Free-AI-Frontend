@@ -42,11 +42,11 @@ export const EyeSymptomForm: React.FC<EyeSymptomFormProps> = ({
   const isTamil = language === 'ta';
 
   const yesNoRows: YesNoRow[] = [
-    { key: 'phoneAtNight', icon: Moon, prompt: t.phoneAtNightPrompt, tint: 'text-purple-500', activeTint: 'bg-purple-500/20 border-purple-500' },
-    { key: 'eyeIrritation', icon: Flame, prompt: t.eyeIrritationPrompt, tint: 'text-red-500', activeTint: 'bg-red-500/20 border-red-500' },
-    { key: 'wateryEyes', icon: Droplets, prompt: t.wateryEyesPrompt, tint: 'text-sky-500', activeTint: 'bg-sky-500/20 border-sky-500' },
-    { key: 'headache', icon: Brain, prompt: t.headachePrompt, tint: 'text-amber-500', activeTint: 'bg-amber-500/20 border-amber-500' },
-    { key: 'blurryVision', icon: EyeOff, prompt: t.blurryVisionPrompt, tint: 'text-lime-500', activeTint: 'bg-lime-500/20 border-lime-500' },
+    { key: 'phoneAtNight', icon: Moon, prompt: t.phoneAtNightPrompt, tint: 'text-blue-700', activeTint: 'bg-blue-500/20 border-blue-500' },
+    { key: 'eyeIrritation', icon: Flame, prompt: t.eyeIrritationPrompt, tint: 'text-blue-700', activeTint: 'bg-blue-500/20 border-blue-500' },
+    { key: 'wateryEyes', icon: Droplets, prompt: t.wateryEyesPrompt, tint: 'text-blue-700', activeTint: 'bg-blue-500/20 border-blue-500' },
+    { key: 'headache', icon: Brain, prompt: t.headachePrompt, tint: 'text-blue-700', activeTint: 'bg-blue-500/20 border-blue-500' },
+    { key: 'blurryVision', icon: EyeOff, prompt: t.blurryVisionPrompt, tint: 'text-blue-700', activeTint: 'bg-blue-500/20 border-blue-500' },
   ];
 
   const screenTimeOptions: { value: ScreenTimeOption; label: string }[] = [
@@ -59,30 +59,30 @@ export const EyeSymptomForm: React.FC<EyeSymptomFormProps> = ({
     screenTime !== null && YES_NO_QUESTION_KEYS.every((key) => answers[key] !== null);
 
   return (
-    <div className="w-full flex flex-col bg-white dark:bg-[#121812] border border-zinc-200 dark:border-[#273526] rounded-2xl p-4 sm:p-5 shadow-sm">
+    <div className="w-full flex flex-col bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
       {/* Header */}
-      <div className="page-fit-band border-b border-zinc-200 dark:border-zinc-800 pb-3">
-        <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-50">{t.phase3Title}</h2>
-        <p className="text-[11px] text-zinc-700 dark:text-zinc-300 mt-0.5">{t.eyePhase3Desc}</p>
+      <div className="page-fit-band border-b border-slate-200 pb-3">
+        <h2 className="text-base sm:text-lg font-bold text-slate-900 ">{t.phase3Title}</h2>
+        <p className="text-[11px] text-slate-700 mt-0.5">{t.eyePhase3Desc}</p>
       </div>
 
       {/* Test performance recap */}
-      <div className="page-fit-band grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 p-2.5 bg-zinc-50 dark:bg-zinc-900/60 rounded-xl border border-zinc-200 dark:border-zinc-800 text-[11px] sm:text-xs">
+      <div className="page-fit-band grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 p-2.5 bg-slate-50 rounded-xl border border-slate-200 text-[11px] sm:text-xs">
         <div>
-          <span className="text-zinc-600 dark:text-zinc-400">{t.colorDiscriminationLabel}:</span>{' '}
-          <span className="font-bold text-amber-600 dark:text-amber-400">{colorPassed}/10</span>
+          <span className="text-slate-700 ">{t.colorDiscriminationLabel}:</span>{' '}
+          <span className="font-bold text-blue-700 ">{colorPassed}/10</span>
         </div>
         <div>
-          <span className="text-zinc-600 dark:text-zinc-400">{t.leftEyeLabel}:</span>{' '}
-          <span className="font-bold text-lime-600 dark:text-lime-400">{leftScore}/5</span>
+          <span className="text-slate-700 ">{t.leftEyeLabel}:</span>{' '}
+          <span className="font-bold text-blue-700 ">{leftScore}/5</span>
         </div>
         <div>
-          <span className="text-zinc-600 dark:text-zinc-400">{t.rightEyeLabel}:</span>{' '}
-          <span className="font-bold text-lime-600 dark:text-lime-400">{rightScore}/5</span>
+          <span className="text-slate-700 ">{t.rightEyeLabel}:</span>{' '}
+          <span className="font-bold text-blue-700 ">{rightScore}/5</span>
         </div>
         <div>
-          <span className="text-zinc-600 dark:text-zinc-400">{t.bothEyesLabel}:</span>{' '}
-          <span className="font-bold text-lime-600 dark:text-lime-400">{bothScore}/5</span>
+          <span className="text-slate-700 ">{t.bothEyesLabel}:</span>{' '}
+          <span className="font-bold text-blue-700 ">{bothScore}/5</span>
         </div>
       </div>
 
@@ -92,19 +92,19 @@ export const EyeSymptomForm: React.FC<EyeSymptomFormProps> = ({
         <div className="space-y-1.5">
           <label
             htmlFor="eye-screen-time"
-            className="flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-zinc-800 dark:text-zinc-200"
+            className="flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-slate-800 "
           >
-            <MonitorSmartphone className="w-4 h-4 text-purple-500 shrink-0" />
+            <MonitorSmartphone className="w-4 h-4 text-blue-700 shrink-0" />
             <span>
               1. {t.screenTimePrompt}
-              <span className="text-red-500 ml-1">*</span>
+              <span className="text-blue-700 ml-1">*</span>
             </span>
           </label>
           <select
             id="eye-screen-time"
             value={screenTime ?? ''}
             onChange={(e) => onScreenTimeChange(e.target.value as ScreenTimeOption)}
-            className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-colors cursor-pointer"
+            className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-colors cursor-pointer"
           >
             <option value="" disabled>
               {isTamil ? '— தேர்ந்தெடுக்கவும் —' : '— Select an option —'}
@@ -123,11 +123,11 @@ export const EyeSymptomForm: React.FC<EyeSymptomFormProps> = ({
           const Icon = row.icon;
           return (
             <div key={row.key} className="space-y-1.5">
-              <label className="flex items-start gap-2 text-xs sm:text-[13px] font-semibold text-zinc-800 dark:text-zinc-200">
+              <label className="flex items-start gap-2 text-xs sm:text-[13px] font-semibold text-slate-800 ">
                 <Icon className={`w-4 h-4 mt-0.5 shrink-0 ${row.tint}`} />
                 <span>
                   {idx + 2}. {row.prompt}
-                  <span className="text-red-500 ml-1">*</span>
+                  <span className="text-blue-700 ml-1">*</span>
                 </span>
               </label>
               <div className="grid grid-cols-2 gap-2.5">
@@ -135,10 +135,10 @@ export const EyeSymptomForm: React.FC<EyeSymptomFormProps> = ({
                   type="button"
                   onClick={() => onAnswerChange(row.key, true)}
                   className={`min-h-[40px] py-2 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer touch-manipulation active:scale-[0.98] flex items-center justify-center gap-1.5 ${
-                    value === true
-                      ? `${row.activeTint} text-zinc-900 dark:text-zinc-100 font-bold`
-                      : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300'
-                  }`}
+ value === true
+ ? `${row.activeTint} text-slate-900 font-bold`
+ : 'bg-slate-50 border-slate-200 text-slate-700 '
+ }`}
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>{t.yes}</span>
@@ -147,10 +147,10 @@ export const EyeSymptomForm: React.FC<EyeSymptomFormProps> = ({
                   type="button"
                   onClick={() => onAnswerChange(row.key, false)}
                   className={`min-h-[40px] py-2 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer touch-manipulation active:scale-[0.98] flex items-center justify-center gap-1.5 ${
-                    value === false
-                      ? 'bg-zinc-500/20 border-zinc-500 text-zinc-900 dark:text-zinc-100 font-bold'
-                      : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300'
-                  }`}
+ value === false
+ ? 'bg-blue-50 border-slate-500 text-slate-900 font-bold'
+ : 'bg-slate-50 border-slate-200 text-slate-700 '
+ }`}
                 >
                   <XCircle className="w-3.5 h-3.5" />
                   <span>{t.no}</span>
@@ -162,11 +162,11 @@ export const EyeSymptomForm: React.FC<EyeSymptomFormProps> = ({
       </div>
 
       {/* Actions */}
-      <div className="page-fit-band mt-3 pt-3 flex flex-col-reverse sm:flex-row items-center justify-between gap-2.5 border-t border-zinc-200 dark:border-zinc-800">
+      <div className="page-fit-band mt-3 pt-3 flex flex-col-reverse sm:flex-row items-center justify-between gap-2.5 border-t border-slate-200 ">
         <button
           type="button"
           onClick={onBack}
-          className="w-full sm:w-auto min-h-[40px] text-xs text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 flex items-center justify-center gap-1 cursor-pointer touch-manipulation"
+          className="w-full sm:w-auto min-h-[40px] text-xs text-slate-700 hover:text-slate-900 flex items-center justify-center gap-1 cursor-pointer touch-manipulation"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           <span>{t.backToReadingTest}</span>
@@ -174,7 +174,7 @@ export const EyeSymptomForm: React.FC<EyeSymptomFormProps> = ({
 
         <div className="flex flex-col sm:flex-row items-center gap-2.5">
           {!isComplete && (
-            <span className="text-[11px] text-zinc-500 dark:text-zinc-500 order-last sm:order-first">
+            <span className="text-[11px] text-slate-600 order-last sm:order-first">
               {isTamil ? 'அனைத்துக் கேள்விகளுக்கும் பதிலளிக்கவும்.' : 'Please answer all questions to continue.'}
             </span>
           )}
@@ -182,7 +182,7 @@ export const EyeSymptomForm: React.FC<EyeSymptomFormProps> = ({
             type="button"
             onClick={onSubmit}
             disabled={isSubmitting || !isComplete}
-            className="w-full sm:w-auto min-h-[44px] flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-lime-600 to-amber-500 hover:from-lime-500 hover:to-amber-400 text-zinc-950 font-bold text-sm shadow-md shadow-lime-500/20 active:scale-[0.98] transition-all cursor-pointer touch-manipulation disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full sm:w-auto min-h-[44px] flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm active:scale-[0.98] transition-all cursor-pointer touch-manipulation disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isSubmitting ? (
               <>
