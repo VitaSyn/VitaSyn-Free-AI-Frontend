@@ -71,35 +71,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
         aria-label="Primary navigation"
         onMouseEnter={handleMouseEnter}
         onMouseLeave={() => setIsHovered(false)}
-        className={`fixed inset-y-0 left-0 z-50 h-[100dvh] w-72 shrink-0 transition-transform duration-200 lg:sticky lg:w-16 lg:translate-x-0 ${
-          isOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        className={`fixed inset-y-0 left-0 z-50 h-[100dvh] w-72 shrink-0 transition-[width,transform] duration-200 lg:sticky lg:top-0 lg:left-auto lg:inset-y-auto lg:h-[100dvh] lg:translate-x-0 ${
+          isExpanded ? 'lg:w-64' : 'lg:w-16'
+        } ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
       >
         <div
-          className={`absolute inset-y-0 left-0 flex h-full flex-col border-r border-slate-200 bg-white transition-[width,box-shadow] duration-200 ${
-            isExpanded ? 'w-72 shadow-xl lg:w-64' : 'w-72 lg:w-16'
+          className={`flex h-full w-full flex-col border-r border-slate-200 bg-white transition-shadow duration-200 ${
+            isExpanded ? 'shadow-xl' : ''
           }`}
         >
-          <div className="flex h-16 shrink-0 items-center justify-end border-b border-slate-100 px-3">
-            <button
-              type="button"
-              onClick={() => setIsPinned((pinned) => !pinned)}
-              className="hidden h-10 w-10 items-center justify-center rounded-xl text-slate-500 transition-colors hover:bg-blue-50 hover:text-blue-700 lg:flex"
-              aria-label={isPinned ? 'Collapse navigation' : 'Expand navigation'}
-              title={isPinned ? 'Collapse navigation' : 'Expand navigation'}
-            >
-              {isPinned ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
-            </button>
-            <button
-              type="button"
-              onClick={() => setIsOpen(false)}
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-500 transition-colors hover:bg-blue-50 hover:text-blue-700 lg:hidden"
-              aria-label="Close navigation"
-            >
-              <X className="h-5 w-5" />
-            </button>
-          </div>
-
           <div className="shrink-0 p-3">
             <button
               type="button"
@@ -136,6 +116,26 @@ export const Sidebar: React.FC<SidebarProps> = ({
               );
             })}
           </nav>
+
+          <div className="mt-auto flex shrink-0 justify-end p-3">
+            <button
+              type="button"
+              onClick={() => setIsPinned((pinned) => !pinned)}
+              className="hidden h-10 w-10 items-center justify-center rounded-xl text-slate-500 transition-colors hover:bg-blue-50 hover:text-blue-700 lg:flex"
+              aria-label={isPinned ? 'Collapse navigation' : 'Expand navigation'}
+              title={isPinned ? 'Collapse navigation' : 'Expand navigation'}
+            >
+              {isPinned ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-500 transition-colors hover:bg-blue-50 hover:text-blue-700 lg:hidden"
+              aria-label="Close navigation"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
         </div>
       </aside>
     </>
